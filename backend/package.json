@@ -1,0 +1,41 @@
+{
+  "name": "foundix-lms-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Foundix Academy LMS - Node.js + Express + MySQL/MariaDB API",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node src/database/migrate.js up",
+    "db:rollback": "node src/database/migrate.js down",
+    "db:status": "node src/database/migrate.js status",
+    "db:bootstrap": "node src/database/bootstrap.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.6",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

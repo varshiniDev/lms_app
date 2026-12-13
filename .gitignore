@@ -1,6 +1,15 @@
 node_modules
 dist
 .env
+.env.*
+!.env.example
 *.sqlite3
 __pycache__/
 venv/
+
+# runtime data (never commit uploaded files, logs or backups)
+backend/uploads/
+backend/logs/
+*.log
+*.sql.gz
+coverage/
