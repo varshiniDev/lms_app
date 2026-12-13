@@ -1,0 +1,10 @@
+Django>=5.0,<5.2
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-cors-headers>=4.4
+python-dotenv>=1.0
+PyMySQL>=1.1               # MySQL driver (pure Python) - only used when DB_ENGINE=mysql
+cryptography>=42           # needed by PyMySQL for MySQL 8 logins
+gunicorn>=22.0             # production web server (hosting)
+whitenoise>=6.6            # serves static files in production
+# psycopg[binary]>=3.2     # PostgreSQL driver - add this line if you use PostgreSQL (e.g. Render Postgres)
