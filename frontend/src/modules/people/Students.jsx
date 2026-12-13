@@ -8,6 +8,7 @@ import { can } from "../../lib/access";
 import { STUDENT_STATUS, toOptions } from "../../config/options";
 import { fmtDate } from "../../lib/format";
 import CreateLoginModal from "./CreateLoginModal";
+import { loginDefaults, loginFields, stripLogin, useInlineLogin } from "./inlineLogin";
 
 const fields = [
   { name: "name", label: "Full name", required: true },
@@ -22,7 +23,9 @@ const fields = [
 
 export default function Students() {
   const { user } = useAuth();
-  const { batches = [] } = useLookups("batches");
+  const { batches = [], roles = [] } = useLookups(user.isAdmin ? "batches,roles" : "batches");
+  const inline = useInlineLogin();
+  const allFields = user.isAdmin ? [...fields, ...loginFields()] : fields;
   const [loginFor, setLoginFor] = useState(null);
   const [version, setVersion] = useState(0);
   const showFees = can(user, "fees", "view");
@@ -41,7 +44,13 @@ export default function Students() {
   return (
     <>
       <ResourcePage key={version} title="Students" subtitle={user.kind === "trainer" ? "Students in your batches" : "Everyone who has joined the academy"} icon={GraduationCap}
-        path="/students" screen="students" columns={columns} fields={fields} defaults={{ status: "Active" }} exportName="students"
+        path="/students" screen="students" columns={columns} fields={allFields} defaults={{ status: "Active", ...(user.isAdmin ? loginDefaults() : {}) }} exportName="students"
+        transformPayload={stripLogin}
+        afterSave={async (saved, mode, values) => {
+          if (mode !== "create") return;
+          const role = roles.find((r) => r.kind === "student");
+          if (role && await inline.create({ person: saved, values, roleId: role.id, link: { studentId: saved.id } })) setVersion((v) => v + 1);
+        }}
         searchPlaceholder="Search name, ID, phone, email, city..." sort="name" order="asc" addLabel="Add student"
         filters={[{ key: "status", label: "Status", options: STUDENT_STATUS }, { key: "batchId", label: "Batch", options: toOptions(batches) }]}
         emptyText="Add your first student, then enroll them in a batch."
@@ -62,6 +71,7 @@ export default function Students() {
           ),
         }}
       />
+      {inline.modal}
       {loginFor && <CreateLoginModal person={loginFor} kind="student" onClose={() => setLoginFor(null)} onDone={() => setVersion((v) => v + 1)} />}
     </>
   );

@@ -10,13 +10,13 @@ import { Modal } from "../../components/ui/Modal";
 import { Field, Input, Select, useForm } from "../../components/ui/Form";
 import { Spinner } from "../../components/ui/ui";
 
-const genPassword = () => {
+export const genPassword = () => {
   const a = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
   const d = "23456789";
   const pick = (s) => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
   return `${Array.from({ length: 7 }, () => pick(a)).join("")}${pick(d)}${pick(d)}`;
 };
-const suggestUsername = (name = "", code = "") => `${name.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "").slice(0, 20)}${code ? `.${code.replace(/\D/g, "").replace(/^0+/, "")}` : ""}`;
+export const suggestUsername = (name = "", code = "") => `${name.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "").slice(0, 20)}${code ? `.${code.replace(/\D/g, "").replace(/^0+/, "")}` : ""}`;
 
 export default function CreateLoginModal({ person, kind, onClose, onDone }) {
   const ui = useToast();

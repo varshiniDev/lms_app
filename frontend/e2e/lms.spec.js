@@ -112,6 +112,7 @@ test("admin: staff, students, batch, enrollments and logins via the forms", asyn
     await drawer(page).getByLabel("Full name").fill(name);
     await drawer(page).getByLabel("Designation").selectOption(designation);
     await drawer(page).getByLabel("Phone").fill("9840011111");
+    await drawer(page).getByLabel(/Also create a login/).uncheck();
     await page.getByRole("button", { name: "Create", exact: true }).click();
     await toast(page, `${name} added.`);
   }
@@ -127,12 +128,21 @@ test("admin: staff, students, batch, enrollments and logins via the forms", asyn
   await expect(drawer(page).getByText(/valid phone|Phone is required/)).toBeVisible();
   await drawer(page).getByLabel(/^Phone/).fill("9876500001");
   await drawer(page).getByLabel("City").fill("Chennai");
+  await expect(drawer(page).getByLabel(/Also create a login/)).toBeChecked();
+  await drawer(page).getByLabel("Username", { exact: true }).fill("anu.student");
+  await drawer(page).getByLabel("Password", { exact: true }).fill("Welcome#2026");
   await page.getByRole("button", { name: "Create", exact: true }).click();
   await toast(page, "Anu Sharma added.");
+  const created = page.getByRole("dialog", { name: "Login created for Anu Sharma" });
+  await expect(created).toContainText("Username: anu.student");
+  await expect(created).toContainText("Password: Welcome#2026");
+  S.logins.student = { username: "anu.student", password: "Welcome#2026" };
+  await created.getByRole("button", { name: "Done" }).click();
   for (const [n, ph] of [["Karthik Raja", "9876500002"], ["Temp Delete", "9876500009"]]) {
     await page.getByRole("button", { name: "Add student" }).first().click();
     await drawer(page).getByLabel("Full name").fill(n);
     await drawer(page).getByLabel(/^Phone/).fill(ph);
+    await drawer(page).getByLabel(/Also create a login/).uncheck();
     await page.getByRole("button", { name: "Create", exact: true }).click();
     await toast(page, `${n} added.`);
   }
@@ -183,7 +193,7 @@ test("admin: staff, students, batch, enrollments and logins via the forms", asyn
 
   // logins: student, trainer, accounts
   await page.goto("/students");
-  S.logins.student = await createLogin(page, "Anu Sharma");
+  await expect(page.locator("tr", { hasText: "Anu Sharma" }).getByRole("button", { name: "Create login" })).toHaveCount(0); // already has one
   await page.goto("/staff");
   S.logins.trainer = await createLogin(page, "Ravi Kumar");
   S.logins.accounts = await createLogin(page, "Priya Nair", async () => {

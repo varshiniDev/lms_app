@@ -60,7 +60,7 @@ export default function ResourcePage({
       ui.success(editing.mode === "create" ? `${labelOf(saved)} added.` : "Changes saved.");
       setEditing(null);
       list.reload();
-      afterSave?.(saved, editing.mode);
+      afterSave?.(saved, editing.mode, form.values);
     } catch (x) {
       form.setErrors(fieldErrors(x));
       ui.error(errMsg(x));
