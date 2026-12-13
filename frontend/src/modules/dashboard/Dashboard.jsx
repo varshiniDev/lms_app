@@ -26,12 +26,12 @@ export default function Dashboard() {
 /** Gradient welcome banner shared by the three dashboards. */
 export function Welcome({ title, text, children }) {
   return (
-    <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 p-6 text-white shadow-xl shadow-brand-900/20 sm:p-8">
+    <div className="relative mb-4 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 p-5 text-white shadow-xl shadow-brand-900/20 sm:mb-6 sm:p-8">
       <div className="login-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-accent/30 blur-3xl" />
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div><h1 className="font-display text-2xl font-bold sm:text-3xl">{title}</h1>{text && <p className="mt-1.5 max-w-xl text-brand-100">{text}</p>}</div>
-        {children && <div className="flex flex-wrap gap-2">{children}</div>}
+        <div><h1 className="font-display text-xl font-bold sm:text-3xl">{title}</h1>{text && <p className="mt-1.5 max-w-xl text-sm text-brand-100 sm:text-base">{text}</p>}</div>
+        {children && <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">{children}</div>}
       </div>
     </div>
   );

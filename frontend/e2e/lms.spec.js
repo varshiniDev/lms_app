@@ -408,8 +408,8 @@ test("admin: announcement, report with Excel export, levels, academy settings", 
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
   await page.getByLabel("Profile picture file").setInputFiles({ name: "me.png", mimeType: "image/png", buffer: png });
   await toast(page, "Picture updated.");
-  await expect(page.locator("header img").first()).toHaveAttribute("src", /\/api\/public\/avatars\/[a-f0-9]{32}\.jpg/);
-  const img = await page.request.get(await page.locator("header img").first().getAttribute("src"));
+  await expect(page.locator("header img[src*=\"/avatars/\"]").first()).toHaveAttribute("src", /\/api\/public\/avatars\/[a-f0-9]{32}\.jpg/);
+  const img = await page.request.get(await page.locator("header img[src*=\"/avatars/\"]").first().getAttribute("src"));
   expect(img.status()).toBe(200);
 
   await page.goto("/settings?tab=academy");
@@ -528,8 +528,16 @@ for (const [name, vp] of [["phone", { width: 390, height: 844 }], ["tablet", { w
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `horizontal overflow on ${url}`).toBeLessThanOrEqual(1);
     }
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Quick navigation" })).toBeVisible(); // app-style tab bar
+    await shot(page, `25-${name}-dashboard`);
     await page.goto("/students");
     await shot(page, `23-${name}-students`);
+    // floating + opens the form, and its Create button is on screen even with the login fields
+    await page.locator(".fab").click();
+    await expect(page.getByRole("button", { name: "Create", exact: true })).toBeInViewport();
+    await shot(page, `26-${name}-add-form`);
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeInViewport();
     await shot(page, `24-${name}-menu`);

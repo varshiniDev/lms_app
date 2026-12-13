@@ -5,11 +5,11 @@ import { initials } from "../../lib/format";
 
 export function PageHeader({ title, subtitle, icon: Icon, actions, children }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex min-w-0 items-center gap-3.5">
         {Icon && <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-900/20 sm:flex"><Icon size={22} /></span>}
         <div className="min-w-0">
-          <h1 className="truncate font-display text-2xl font-bold text-brand-900 sm:text-[26px]">{title}</h1>
+          <h1 className="truncate font-display text-[22px] font-bold text-brand-900 sm:text-[26px]">{title}</h1>
           {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
           {children}
         </div>
@@ -65,13 +65,13 @@ export function CountUp({ value, duration = 900 }) {
 export function StatCard({ label, value, hint, icon: Icon, tone = "brand", onClick }) {
   const Tag = onClick ? "button" : "div";
   return (
-    <Tag onClick={onClick} className={`card stat-card group relative flex w-full items-center gap-4 overflow-hidden p-4 text-left transition duration-300 sm:p-5 ${onClick ? "hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-900/10" : ""}`}>
+    <Tag onClick={onClick} className={`card stat-card group relative flex w-full items-center gap-3 overflow-hidden p-3.5 text-left transition duration-300 sm:gap-4 sm:p-5 ${onClick ? "hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-900/10" : ""}`}>
       <span className={`pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-gradient-to-br opacity-10 transition duration-500 group-hover:scale-150 ${TONES[tone]}`} />
-      {Icon && <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:rotate-3 ${TONES[tone]}`}><Icon size={22} /></span>}
+      {Icon && <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:rotate-3 sm:h-12 sm:w-12 sm:rounded-2xl ${TONES[tone]}`}><Icon size={20} /></span>}
       <div className="relative min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-        <p className="mt-0.5 truncate font-display text-2xl font-bold text-slate-900"><CountUp value={value} /></p>
-        {hint && <p className="truncate text-xs text-slate-500">{hint}</p>}
+        <p className="line-clamp-2 text-[11px] font-semibold uppercase leading-tight tracking-wide text-slate-500 sm:truncate sm:text-xs">{label}</p>
+        <p className="mt-0.5 truncate font-display text-xl font-bold text-slate-900 sm:text-2xl"><CountUp value={value} /></p>
+        {hint && <p className="hidden truncate text-xs text-slate-500 sm:block">{hint}</p>}
       </div>
     </Tag>
   );

@@ -86,7 +86,7 @@ export default function ResourcePage({
     <div className="page">
       <PageHeader title={title} subtitle={subtitle} icon={icon} actions={<>
         {headerActions?.(helpers)}
-        {may("add") && canCreate && fields.length > 0 && <button className="btn btn-accent" onClick={() => openForm("create")}><Plus size={17} /> {addLabel || `Add ${title.replace(/s$/, "").toLowerCase()}`}</button>}
+        {may("add") && canCreate && fields.length > 0 && <button className="btn btn-accent hidden lg:inline-flex" onClick={() => openForm("create")}><Plus size={17} /> {addLabel || `Add ${title.replace(/s$/, "").toLowerCase()}`}</button>}
       </>} />
       {children?.(helpers)}
       <Card className="overflow-hidden">
@@ -101,6 +101,11 @@ export default function ResourcePage({
             action={!list.activeFilters && may("add") && canCreate && fields.length > 0 ? <button className="btn btn-accent" onClick={() => openForm("create")}><Plus size={16} /> {addLabel || "Add the first one"}</button> : null} />} />
         <Pagination meta={list.meta} page={list.page} setPage={list.setPage} pageSize={list.pageSize} setPageSize={list.setPageSize} />
       </Card>
+
+      {/* phones & tablets: floating add button above the tab bar */}
+      {may("add") && canCreate && fields.length > 0 && !editing && (
+        <button className="fab lg:hidden" onClick={() => openForm("create")} aria-label={addLabel || `Add ${title.replace(/s$/, "").toLowerCase()}`}><Plus size={26} /></button>
+      )}
 
       <Drawer open={!!editing} onClose={() => !saving && setEditing(null)} title={editing?.mode === "create" ? (addLabel || `Add ${title.replace(/s$/, "").toLowerCase()}`) : `Edit ${editing ? labelOf(editing.row) : ""}`}
         footer={<><button className="btn btn-ghost" onClick={() => setEditing(null)} disabled={saving}>Cancel</button>

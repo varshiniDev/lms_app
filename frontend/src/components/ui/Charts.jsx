@@ -17,7 +17,7 @@ function Tip({ active, payload, label, format }) {
 
 export function MonthBars({ data, format = (v) => v, height = 220 }) {
   return (
-    <div style={{ height }} className="w-full">
+    <div style={{ height: `min(${height}px, 48vw + 60px)` }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 4, left: -12, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="#eef2f7" />
@@ -33,7 +33,7 @@ export function MonthBars({ data, format = (v) => v, height = 220 }) {
 
 export function MonthArea({ data, format = (v) => v, height = 220 }) {
   return (
-    <div style={{ height }} className="w-full">
+    <div style={{ height: `min(${height}px, 48vw + 60px)` }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
           <defs><linearGradient id="fill-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={NAVY} stopOpacity={0.18} /><stop offset="100%" stopColor={NAVY} stopOpacity={0} /></linearGradient></defs>

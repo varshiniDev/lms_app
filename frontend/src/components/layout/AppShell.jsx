@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, KeyRound, LogOut, Menu, Settings, X } from "lucide-react";
+import { ChevronDown, KeyRound, LayoutGrid, LogOut, Menu, Settings, X } from "lucide-react";
+import { NAV } from "../../config/navigation";
+import { canSee } from "../../lib/access";
 import { useAuth } from "../../context/AuthContext";
 import { visibleNav } from "../../lib/access";
 import { BRAND } from "../../config/brand";
@@ -79,6 +81,36 @@ function UserMenu() {
   );
 }
 
+// Phone / tablet: app-style bottom tab bar. The tabs depend on the kind of login; "More" opens the full menu.
+const TABS = {
+  student: ["dashboard", "schedule", "recordings", "assignments"],
+  trainer: ["dashboard", "schedule", "attendance", "assignments"],
+  other: ["dashboard", "students", "schedule", "fees"],
+};
+const SHORT = { dashboard: "Home", schedule: "Classes", recordings: "Videos", assignments: "Tasks", attendance: "Attendance", students: "Students", fees: "Fees", batches: "Batches", enrollment: "Enroll", courses: "Courses" };
+function BottomNav({ onMore }) {
+  const { user } = useAuth();
+  const items = NAV.flatMap((g) => g.items);
+  let keys = (TABS[user.kind] || TABS.other).filter((k) => canSee(user, k));
+  for (const i of items) { if (keys.length >= 4) break; if (!keys.includes(i.key) && canSee(user, i.key) && !["users", "levels", "settings"].includes(i.key)) keys.push(i.key); }
+  const tabs = keys.map((k) => items.find((i) => i.key === k)).filter(Boolean);
+  return (
+    <nav aria-label="Quick navigation" className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 backdrop-blur-md lg:hidden">
+      <div className="mx-auto grid max-w-xl" style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, minmax(0, 1fr))` }}>
+        {tabs.map((t) => (
+          <NavLink key={t.key} to={t.to} end={t.end} className={({ isActive }) => `tab-item ${isActive ? "active" : ""}`}>
+            <span className="tab-icon"><t.icon size={21} /></span>
+            <span className="truncate">{SHORT[t.key] || t.label}</span>
+          </NavLink>
+        ))}
+        <button onClick={onMore} className="tab-item" aria-label="More menu">
+          <span className="tab-icon"><LayoutGrid size={21} /></span><span>More</span>
+        </button>
+      </div>
+    </nav>
+  );
+}
+
 export default function AppShell() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
@@ -88,14 +120,19 @@ export default function AppShell() {
     <div className="flex min-h-full">
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="app-top sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/70 bg-white/85 px-4 backdrop-blur-md sm:px-6">
+        <header className="app-top sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate-200/70 bg-white/90 px-3 backdrop-blur-md sm:h-16 sm:gap-3 sm:px-6">
           <button className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={22} /></button>
-          <p className="hidden text-sm font-medium text-slate-500 md:block">{today}</p>
+          <div className="flex items-center gap-2 lg:hidden">
+            <img src="/logo.png" alt="" className="h-8 w-8 rounded-lg object-contain ring-1 ring-slate-200" />
+            <span className="font-display text-[15px] font-bold tracking-wide text-brand-900">FOUNDIX <span className="text-accent">LMS</span></span>
+          </div>
+          <p className="hidden text-sm font-medium text-slate-500 lg:block">{today}</p>
           <div className="ml-auto"><UserMenu /></div>
         </header>
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8" key={loc.pathname}>
+        <main className="app-main mx-auto w-full max-w-[1400px] flex-1 px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8" key={loc.pathname}>
           <Outlet />
         </main>
+        <BottomNav onMore={() => setOpen(true)} />
       </div>
     </div>
   );

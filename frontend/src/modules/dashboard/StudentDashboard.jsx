@@ -18,7 +18,7 @@ export default function StudentDashboard({ data, user }) {
         {main && <Link to={`/syllabus?batchId=${main.id}`} className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition hover:bg-accent-600"><BookOpen size={16} /> Continue learning</Link>}
       </Welcome>
 
-      <div className="stagger grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Attendance" value={data.attendance.pct == null ? "—" : `${data.attendance.pct}%`} hint={`${data.attendance.present} of ${data.attendance.total} classes`} icon={CheckCircle2} tone={data.attendance.pct != null && data.attendance.pct < 75 ? "rose" : "emerald"} onClick={() => nav("/attendance")} />
         <StatCard label="Pending assignments" value={data.pendingAssignments.length} icon={FileText} tone="accent" onClick={() => nav("/assignments")} />
         <StatCard label="Average score" value={data.avgScorePct == null ? "—" : `${data.avgScorePct}%`} icon={Award} tone="violet" onClick={() => nav("/assessments")} />
@@ -26,7 +26,7 @@ export default function StudentDashboard({ data, user }) {
           : <StatCard label="Certificates" value={data.certificates.length} icon={BadgeCheck} tone="brand" />}
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2"><TodayClasses student title="Today's classes" /></div>
         <Card>
           <CardHeader title="My courses" icon={BookOpen} />
@@ -40,7 +40,7 @@ export default function StudentDashboard({ data, user }) {
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <Card>
           <CardHeader title="Pending assignments" icon={FileText} action={<Link to="/assignments" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
           {data.pendingAssignments.length ? <ul className="divide-y divide-slate-100">{data.pendingAssignments.map((a) => (

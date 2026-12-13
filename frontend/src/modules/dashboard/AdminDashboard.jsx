@@ -23,10 +23,10 @@ export default function AdminDashboard({ data, user }) {
   return (
     <>
       <Welcome title={`${greeting()}, ${(user.linkedName || user.fullName).split(" ")[0]}`} text={`${c.activeBatches} active batches, ${c.activeStudents} active students${data.pendingAttendance ? ` · ${data.pendingAttendance} classes need attendance` : ""}.`}>
-        {quick.map((q) => <button key={q.label} onClick={() => nav(q.to)} className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20"><q.icon size={16} /> {q.label}</button>)}
+        {quick.map((q) => <button key={q.label} onClick={() => nav(q.to)} className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20"><q.icon size={16} /> {q.label}</button>)}
       </Welcome>
 
-      <div className="stagger grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Active students" value={c.activeStudents} hint={`${c.newStudentsThisMonth} joined this month`} icon={GraduationCap} onClick={() => nav("/students")} />
         <StatCard label="Active courses" value={c.activeCourses} hint={`${c.certificatesIssued} certificates issued`} icon={BookOpen} tone="tech" onClick={() => nav("/courses")} />
         <StatCard label="Batches" value={c.activeBatches} hint={`${c.upcomingBatches} upcoming · ${c.activeEnrollments} enrollments`} icon={Layers} tone="violet" onClick={() => nav("/batches")} />
@@ -39,7 +39,7 @@ export default function AdminDashboard({ data, user }) {
         </>}
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         {f ? (
           <Card className="xl:col-span-2"><CardHeader title="Fee collections" subtitle="Last 6 months" icon={IndianRupee} /><div className="p-4"><MonthBars data={data.collectionsByMonth} format={money} /></div></Card>
         ) : (
@@ -48,7 +48,7 @@ export default function AdminDashboard({ data, user }) {
         <TodayClasses />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         {f && <Card><CardHeader title="New enrollments" subtitle="Last 6 months" icon={UserPlus} /><div className="p-4"><MonthArea data={data.enrollmentsByMonth} height={200} /></div></Card>}
         <Card className={f ? "" : "xl:col-span-2"}>
           <CardHeader title="Batch progress" subtitle="Syllabus covered and attendance" icon={Layers} action={<Link to="/batches" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
@@ -70,7 +70,7 @@ export default function AdminDashboard({ data, user }) {
 
       {f && data.collectionsByMode.length > 0 && <Card className="mt-6"><CardHeader title="Course performance" subtitle="Running batches, students, attendance and average score" icon={BookOpen} /><CoursePerf rows={data.coursePerformance} /></Card>}
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <Card>
           <CardHeader title="Recent students" icon={GraduationCap} action={<Link to="/students" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
           {data.recentStudents.length ? <ul className="divide-y divide-slate-100">{data.recentStudents.map((s) => (
@@ -98,8 +98,16 @@ export default function AdminDashboard({ data, user }) {
 
 function CoursePerf({ rows }) {
   if (!rows.length) return <EmptyState compact title="No active courses" />;
-  return (
-    <div className="overflow-x-auto">
+  return (<>
+    <ul className="divide-y divide-slate-100 md:hidden">
+      {(rows.some((r) => r.students || r.runningBatches) ? rows.filter((r) => r.students || r.runningBatches) : rows.slice(0, 3)).map((r) => (
+        <li key={r.id} className="px-4 py-3">
+          <p className="font-semibold text-slate-800">{r.name}</p>
+          <p className="mt-0.5 text-xs text-slate-500">{r.runningBatches} batches · {r.students} students · attendance {r.attendancePct == null ? "—" : `${r.attendancePct}%`} · avg score {r.avgScorePct == null ? "—" : `${r.avgScorePct}%`}</p>
+        </li>
+      ))}
+    </ul>
+    <div className="hidden overflow-x-auto md:block">
       <table className="w-full min-w-[520px]">
         <thead><tr><th className="th">Course</th><th className="th">Running batches</th><th className="th">Students</th><th className="th">Attendance</th><th className="th">Avg score</th></tr></thead>
         <tbody>{rows.map((r) => (
@@ -108,5 +116,5 @@ function CoursePerf({ rows }) {
         ))}</tbody>
       </table>
     </div>
-  );
+  </>);
 }

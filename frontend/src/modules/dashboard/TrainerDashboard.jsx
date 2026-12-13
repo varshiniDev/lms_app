@@ -11,13 +11,13 @@ export default function TrainerDashboard({ data, user }) {
   return (
     <>
       <Welcome title={`${greeting()}, ${(user.linkedName || user.fullName).split(" ")[0]}`} text={`${c.classesThisWeek} classes this week across ${c.activeBatches} active batch${c.activeBatches === 1 ? "" : "es"}.`} />
-      <div className="stagger grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="My batches" value={c.activeBatches} hint={`${c.upcomingBatches} upcoming`} icon={Layers} onClick={() => nav("/batches")} />
         <StatCard label="My students" value={c.students} icon={GraduationCap} tone="tech" onClick={() => nav("/students")} />
         <StatCard label="Attendance pending" value={c.pendingAttendance} hint="Classes in the last 14 days" icon={ClipboardList} tone={c.pendingAttendance ? "rose" : "emerald"} onClick={() => nav("/attendance")} />
         <StatCard label="To grade" value={c.toGrade} hint="Assignment submissions" icon={FileText} tone="accent" onClick={() => nav("/assignments")} />
       </div>
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2"><TodayClasses title="My classes today" /></div>
         <Card>
           <CardHeader title="Attendance to mark" icon={ClipboardList} />
@@ -26,7 +26,7 @@ export default function TrainerDashboard({ data, user }) {
           ))}</ul> : <EmptyState compact icon={ClipboardList} title="All caught up" text="Every past class has attendance." />}
         </Card>
       </div>
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <Card>
           <CardHeader title="My batches" icon={Layers} />
           <div className="space-y-4 p-5">{data.batches.length ? data.batches.map((b) => (
