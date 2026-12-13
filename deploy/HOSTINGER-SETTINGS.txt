@@ -1,0 +1,36 @@
+Foundix LMS - environment variables for Hostinger (hPanel -> your Node.js app -> Environment variables)
+Fill the <...> values. Never upload a file containing real passwords; type them into hPanel.
+
+NODE_ENV=production
+APP_TIMEZONE=Asia/Kolkata
+LOG_LEVEL=info
+
+# MySQL database created in hPanel -> Databases (the names start with your u123456789_ prefix)
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=<u123456789_foundix>
+DB_USER=<u123456789_foundix>
+DB_PASSWORD=<the database password you set in hPanel>
+DB_CONNECTION_LIMIT=10
+
+# Security - a long random secret (deploy/production.env on your computer has one generated for you)
+JWT_ACCESS_SECRET=<64 random characters>
+CORS_ORIGINS=https://lms.foundixacademy.com
+TRUST_PROXY=1
+COOKIE_SECURE=true
+
+# One app serves the website and the API
+SERVE_FRONTEND=true
+FRONTEND_DIST=public
+
+# Uploaded files live OUTSIDE the app folder so a new upload of the app never deletes them
+UPLOAD_DIR=../foundix-uploads
+MAX_UPLOAD_MB=25
+
+# First start: create the tables, the built-in levels, the admin login, and the 10 courses
+AUTO_MIGRATE=true
+AUTO_SEED_COURSES=true
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=<a strong password: 12+ characters, letters and numbers, not containing "admin">
+ADMIN_NAME=Foundix Admin
+# After you have signed in once, delete ADMIN_PASSWORD from hPanel (it is only used to create the first admin).

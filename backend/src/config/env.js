@@ -39,6 +39,10 @@ const schema = z.object({
   // Uploaded study materials and assignment files (kept outside any public folder; served only after a permission check)
   UPLOAD_DIR: z.string().default("uploads"),
   MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(100).default(25),
+
+  // Shared hosting without a terminal: set up / upgrade the database when the app starts
+  AUTO_MIGRATE: bool(false), // apply pending migrations + built-in user levels + first admin (from ADMIN_*)
+  AUTO_SEED_COURSES: bool(false), // load the course catalogue once, only while the courses table is empty
 });
 
 const parsed = schema.safeParse(process.env);

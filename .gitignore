@@ -16,3 +16,6 @@ coverage/
 backend/.test-uploads/
 frontend/e2e/.results/
 frontend/e2e/.shots/
+deploy/build/
+deploy/*.zip
+deploy/production.env

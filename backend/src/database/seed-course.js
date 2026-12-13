@@ -37,11 +37,11 @@ export function parseCourseFile(text) {
   return { meta, outline: lines.join("\n") };
 }
 
-async function run() {
+export async function seedCourses({ log = console.log, files: only } = {}) {
   const admin = await queryOne("SELECT u.id FROM users u JOIN roles r ON r.id = u.role_id WHERE r.kind = 'admin' AND u.is_active = 1 ORDER BY u.id LIMIT 1");
   if (!admin) throw new Error("No active administrator. Run npm run db:bootstrap first.");
   const actor = await loadActor(admin.id);
-  const files = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dir).filter((f) => f.endsWith(".txt")).sort().map((f) => path.join(dir, f));
+  const files = only?.length ? only : fs.readdirSync(dir).filter((f) => f.endsWith(".txt")).sort().map((f) => path.join(dir, f));
 
   for (const file of files) {
     const { meta, outline } = parseCourseFile(fs.readFileSync(file, "utf8"));
@@ -52,16 +52,16 @@ async function run() {
     let course = await queryOne("SELECT id FROM courses WHERE code = ?", [meta.code]);
     if (course) {
       const used = await queryOne("SELECT COUNT(*) AS n FROM topic_closures tc JOIN syllabus_topics t ON t.id = tc.topic_id WHERE t.course_id = ?", [course.id]);
-      if (Number(used.n) > 0) { console.log(`SKIPPED ${meta.code}: topics already covered in classes; edit this syllabus in the app.`); continue; }
+      if (Number(used.n) > 0) { log(`SKIPPED ${meta.code}: topics already covered in classes; edit this syllabus in the app.`); continue; }
       await courses.update(actor, course.id, details); // fee and status set in the app are kept
     } else {
       course = await courses.create(actor, { code: meta.code, ...details, fee: 0 });
     }
     const r = await importOutline(actor, course.id, { text: outline, mode: "replace" });
-    console.log(`${meta.code.padEnd(7)} ${meta.name}: ${r.modules} weeks, ${r.topics} topics and sub-topics${r.skipped ? `, ${r.skipped} lines skipped` : ""}`);
+    log(`${meta.code.padEnd(7)} ${meta.name}: ${r.modules} weeks, ${r.topics} topics and sub-topics${r.skipped ? `, ${r.skipped} lines skipped` : ""}`);
   }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  run().catch((e) => { console.error(e.message); process.exitCode = 1; }).finally(() => closePool());
+  seedCourses({ files: process.argv.slice(2) }).catch((e) => { console.error(e.message); process.exitCode = 1; }).finally(() => closePool());
 }
