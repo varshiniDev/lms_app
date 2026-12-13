@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import api, { refreshSession, setAccessToken, setSignedOutHandler, unwrap } from "../services/api";
-import { clearDb } from "../services/store";
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -9,7 +8,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
 
-  const signedOut = useCallback(() => { setAccessToken(null); clearDb(); setUser(null); }, []);
+  const signedOut = useCallback(() => { setAccessToken(null); setUser(null); }, []);
 
   // On page load: the refresh cookie (if any) restores the session without asking for the password again.
   useEffect(() => {
@@ -34,5 +33,6 @@ export function AuthProvider({ children }) {
     setUser(unwrap(await api.get("/auth/me")));
   };
 
-  return <Ctx.Provider value={{ user, ready, login, logout, changePassword }}>{children}</Ctx.Provider>;
+  const setAvatar = (avatarUrl) => setUser((u) => (u ? { ...u, avatarUrl } : u));
+  return <Ctx.Provider value={{ user, ready, login, logout, changePassword, setAvatar }}>{children}</Ctx.Provider>;
 }

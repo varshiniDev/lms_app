@@ -3,6 +3,7 @@ import { z } from "zod";
 import { query, queryOne } from "../config/db.js";
 import { normalizePermissions } from "../config/permissions.js";
 import { createResource } from "./crud.js";
+import { avatarUrl } from "./actor.service.js";
 import { revokeAllSessions } from "./auth.service.js";
 import { hashPassword, passwordRule } from "../utils/passwords.js";
 import { conflict, forbidden, notFound, validationError } from "../utils/errors.js";
@@ -66,8 +67,12 @@ async function checkLink(d, conn) {
     if (!s.is_trainer) throw validationError([{ field: "staffId", message: "This staff member is not marked as a trainer." }]);
     d.studentId = null;
   } else {
+    // office logins (admin / custom levels) may be linked to their staff record; never to a student
     d.studentId = null;
-    d.staffId = null;
+    if (d.staffId) {
+      const s = await queryOne("SELECT id FROM staff WHERE id = ?", [d.staffId], conn);
+      if (!s) throw validationError([{ field: "staffId", message: "Choose a valid staff member." }]);
+    } else d.staffId = null;
   }
   return role.kind;
 }
@@ -80,7 +85,7 @@ export const users = createResource({
   label: "User",
   from: "users t JOIN roles r ON r.id = t.role_id LEFT JOIN students s ON s.id = t.student_id LEFT JOIN staff st ON st.id = t.staff_id",
   columns: `t.id, t.username, t.full_name, t.email, t.role_id, t.student_id, t.staff_id, t.is_active, t.must_change_password,
-    t.last_login_at, t.locked_until, t.created_at, r.name AS role_name, r.kind AS role_kind, COALESCE(s.name, st.name) AS linked_name`,
+    t.last_login_at, t.locked_until, t.created_at, t.avatar_path, r.name AS role_name, r.kind AS role_kind, COALESCE(s.name, st.name) AS linked_name`,
   searchable: ["t.username", "t.full_name", "t.email", "s.name", "st.name"],
   sortable: { username: "t.username", fullName: "t.full_name", roleName: "r.name", lastLoginAt: "t.last_login_at", createdAt: "t.created_at" },
   defaultSort: "id",
@@ -123,7 +128,7 @@ export const users = createResource({
     if (existing.id === actor.id) throw forbidden("You cannot delete your own account.");
     if (existing.roleKind === "admin" && (await activeAdmins(conn, existing.id)) === 0) throw conflict("At least one active administrator must remain.");
   },
-  map: (r) => ({ ...r }),
+  map: (r) => { const out = { ...r, avatarUrl: avatarUrl(r.avatarPath) }; delete out.avatarPath; return out; },
 });
 
 async function revokeAllSessionsTx(userId, conn) {

@@ -243,7 +243,7 @@ describe("sessions: refresh, logout, lockout, password change", () => {
     expect(cookie).toMatch(/SameSite=Strict/i);
     expectStatus(await agent.post("/api/auth/refresh"), 200);
     expectStatus(await agent.post("/api/auth/logout"), 200);
-    expectStatus(await agent.post("/api/auth/refresh"), 401);
+    expect(expectStatus(await agent.post("/api/auth/refresh"), 200).data).toBeNull(); // cookie cleared: no session
   });
 
   it("locks an account after repeated wrong passwords", async () => {

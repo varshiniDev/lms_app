@@ -32,7 +32,8 @@ export function createApp() {
       directives: {
         "default-src": ["'self'"],
         "img-src": ["'self'", "data:", "blob:"],
-        "style-src": ["'self'", "'unsafe-inline'"],
+        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
         "connect-src": ["'self'"],
         "frame-src": ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://drive.google.com", "https://iframe.mediadelivery.net", "https://player.vimeo.com"],
         "media-src": ["'self'", "blob:", "https:"],

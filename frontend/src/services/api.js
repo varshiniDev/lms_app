@@ -24,7 +24,7 @@ let refreshing = null;
 export function refreshSession() {
   if (!refreshing) {
     refreshing = axios.post(`${API}/auth/refresh`, {}, { withCredentials: true })
-      .then((r) => { accessToken = r.data.data.accessToken; return r.data.data; })
+      .then((r) => { const s = r.data.data; accessToken = s?.accessToken ?? null; return s; })
       .catch(() => { accessToken = null; return null; })
       .finally(() => { refreshing = null; });
   }

@@ -91,3 +91,30 @@ export function sendStored(res, rel, originalName) {
   // dotfiles: "allow" - the path is built by the server (never from user input), and UPLOAD_DIR may be a dot-folder
   res.download(full, originalName || path.basename(full), { dotfiles: "allow", headers: { "Content-Type": "application/octet-stream" } });
 }
+
+// ---------------------------------------------------------------- profile pictures
+const AVATAR_TYPES = { png: [0x89, 0x50, 0x4e, 0x47], jpg: [0xff, 0xd8, 0xff], webp: [0x52, 0x49, 0x46, 0x46] };
+export const AVATAR_DIR = () => ensureDir(path.join(env.uploadDir, "avatars"));
+export const AVATAR_NAME_RE = /^[a-f0-9]{32}\.(png|jpg|webp)$/;
+
+/** Multer middleware: one image in field "file", max 2 MB, kept in memory until its bytes are checked. */
+export const avatarUpload = (req, res, next) => multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1 } })
+  .single("file")(req, res, (err) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") return next(new ApiError(413, "TOO_LARGE", "The picture must be smaller than 2 MB."));
+    return next(badRequest(err.message));
+  });
+
+/** Checks the real file type from its first bytes (not the name), saves it, returns the stored file name. */
+export function saveAvatar(file) {
+  if (!file?.buffer?.length) throw badRequest("Choose a picture to upload.");
+  const b = file.buffer;
+  const type = Object.entries(AVATAR_TYPES).find(([, sig]) => sig.every((v, i) => b[i] === v))?.[0];
+  if (!type || (type === "webp" && b.subarray(8, 12).toString("ascii") !== "WEBP")) throw badRequest("Use a PNG, JPG or WebP picture.");
+  const name = `${crypto.randomBytes(16).toString("hex")}.${type}`;
+  fs.writeFileSync(path.join(AVATAR_DIR(), name), b);
+  return name;
+}
+export function removeAvatar(name) {
+  if (name && AVATAR_NAME_RE.test(name)) { try { fs.unlinkSync(path.join(AVATAR_DIR(), name)); } catch { /* gone */ } }
+}

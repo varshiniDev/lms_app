@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authenticate, requireAdmin, requirePermission } from "../middleware/auth.js";
 import { ok, created } from "../middleware/validate.js";
 import { id } from "../validators/common.js";
+import { notFound } from "../utils/errors.js";
 import { crudRouter } from "./crudRouter.js";
 import authRoutes from "./auth.routes.js";
 import { students, staff } from "../services/people.service.js";
@@ -18,7 +19,10 @@ import { announcements } from "../services/announcements.service.js";
 import { getAcademy, saveAcademy } from "../services/settings.service.js";
 import { dashboard, monitoring, studentTimeline } from "../services/insights.service.js";
 import { listReports, runReport } from "../services/reports.service.js";
-import { singleUpload, discardUpload, sendStored } from "../utils/uploads.js";
+import { singleUpload, discardUpload, sendStored, avatarUpload, AVATAR_DIR, AVATAR_NAME_RE } from "../utils/uploads.js";
+import { setAvatar, clearAvatar } from "../services/avatar.service.js";
+import path from "node:path";
+import fs from "node:fs";
 import { query } from "../config/db.js";
 import { env } from "../config/env.js";
 
@@ -43,8 +47,22 @@ router.get("/public/courses", async (_req, res) => {
   ok(res, await query("SELECT code, name, duration_weeks AS durationWeeks FROM courses WHERE status = 'Active' ORDER BY id LIMIT 50"));
 });
 
+// Public: profile pictures (random 32-hex file names, so they cannot be listed or guessed).
+router.get("/public/avatars/:file", (req, res, next) => {
+  const name = String(req.params.file);
+  const full = path.join(AVATAR_DIR(), name);
+  if (!AVATAR_NAME_RE.test(name) || !fs.existsSync(full)) return next(notFound("Picture"));
+  res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  return res.sendFile(full, { dotfiles: "allow" });
+});
+
 // Everything below needs a valid sign-in.
 router.use(authenticate);
+
+// My profile picture
+router.put("/me/avatar", avatarUpload, async (req, res) => ok(res, await setAvatar(req.actor.id, req.file)));
+router.delete("/me/avatar", async (req, res) => ok(res, await clearAvatar(req.actor.id)));
 
 router.get("/lookups", async (req, res) => ok(res, await getLookups(req.actor, req.query.include)));
 router.get("/dashboard", requirePermission("dashboard", "view"), async (req, res) => ok(res, await dashboard(req.actor)));
@@ -146,6 +164,8 @@ const userRouter = Router();
 userRouter.use(requireAdmin);
 userRouter.patch("/:id", async (req, res) => ok(res, await updateUser(req.actor, pid(req), req.body)));
 userRouter.post("/:id/unlock", async (req, res) => ok(res, await unlockUser(pid(req))));
+userRouter.put("/:id/avatar", avatarUpload, async (req, res) => ok(res, await setAvatar(pid(req), req.file)));
+userRouter.delete("/:id/avatar", async (req, res) => ok(res, await clearAvatar(pid(req))));
 const adminOnly = (resource) => {
   const r = Router();
   r.use(requireAdmin);

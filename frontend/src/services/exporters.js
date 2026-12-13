@@ -10,8 +10,8 @@ const safe = (s) => String(s).replace(/[\\/:*?[\]]/g, " ").slice(0, 31) || "Shee
 
 function header(doc, title, subtitle) {
   const w = doc.internal.pageSize.getWidth();
-  doc.setFillColor(255, 90, 68); doc.rect(0, 0, w, 8, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(32, 32, 32); doc.text(BRAND.name, 14, 19);
+  doc.setFillColor(15, 36, 69); doc.rect(0, 0, w, 6, "F"); doc.setFillColor(242, 106, 33); doc.rect(0, 6, w, 1.5, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(15, 36, 69); doc.text(BRAND.name, 14, 19);
   doc.setFontSize(11); doc.text(title, 14, 26);
   doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(110, 110, 110);
   doc.text(`Generated ${new Date().toLocaleString("en-IN")}${subtitle ? `  |  ${subtitle}` : ""}`, 14, 31);
@@ -20,7 +20,7 @@ function footers(doc) {
   const n = doc.internal.getNumberOfPages(); const w = doc.internal.pageSize.getWidth(); const h = doc.internal.pageSize.getHeight();
   for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130); doc.text(`${BRAND.name}  |  Page ${i} of ${n}`, w - 14, h - 8, { align: "right" }); }
 }
-const tableOpts = (head, body) => ({ head: [head], body, styles: { fontSize: 8, cellPadding: 2, overflow: "linebreak" }, headStyles: { fillColor: [32, 32, 32], textColor: 255 }, alternateRowStyles: { fillColor: [252, 247, 246] }, margin: { left: 14, right: 14 } });
+const tableOpts = (head, body) => ({ head: [head], body, styles: { fontSize: 8, cellPadding: 2, overflow: "linebreak" }, headStyles: { fillColor: [22, 52, 99], textColor: 255 }, alternateRowStyles: { fillColor: [238, 244, 251] }, margin: { left: 14, right: 14 } });
 
 export function exportPDF({ filename, title, columns, rows, subtitle }) {
   const c = cols(columns);

@@ -1,7 +1,7 @@
 // Students and staff (trainers).
 import { z } from "zod";
 import { createResource, portalScope } from "./crud.js";
-import { can } from "./actor.service.js";
+import { can, avatarUrl } from "./actor.service.js";
 import { nextCode } from "../utils/codes.js";
 import { todayLocal } from "../utils/dates.js";
 import { requiredText, optionalText, optionalEmail, phone, optionalPhone, optionalDate, bool, id } from "../validators/common.js";
@@ -26,7 +26,8 @@ export const students = createResource({
     (SELECT GROUP_CONCAT(b.name ORDER BY b.name SEPARATOR ', ') FROM enrollments e JOIN batches b ON b.id = e.batch_id WHERE e.student_id = t.id AND e.status = 'Active') AS batch_names,
     (SELECT ROUND(100 * SUM(a.status IN ('Present','Late')) / COUNT(*)) FROM attendance a WHERE a.student_id = t.id) AS attendance_pct,
     (SELECT CASE WHEN COUNT(*) = 0 THEN NULL WHEN SUM(f.status <> 'Paid') = 0 THEN 'Paid' WHEN SUM(f.paid_amount) > 0 THEN 'Partial' ELSE 'Pending' END FROM fees f WHERE f.student_id = t.id) AS fee_status,
-    EXISTS (SELECT 1 FROM users u WHERE u.student_id = t.id) AS has_login`,
+    EXISTS (SELECT 1 FROM users u WHERE u.student_id = t.id) AS has_login,
+    (SELECT u.avatar_path FROM users u WHERE u.student_id = t.id) AS avatar_path`,
   searchable: ["t.name", "t.student_code", "t.phone", "t.email", "t.city"],
   sortable: { name: "t.name", studentCode: "t.student_code", joinedOn: "t.joined_on", status: "t.status", city: "t.city", createdAt: "t.created_at", attendancePct: "attendance_pct" },
   defaultSort: "-createdAt",
@@ -45,7 +46,8 @@ export const students = createResource({
     return { ...d, studentCode: await nextCode(conn, "student"), joinedOn: d.joinedOn || todayLocal(), status: d.status || "Active" };
   },
   map(r, actor) {
-    const out = { ...r, hasLogin: !!r.hasLogin, attendancePct: r.attendancePct == null ? null : Number(r.attendancePct) };
+    const out = { ...r, avatarUrl: avatarUrl(r.avatarPath), hasLogin: !!r.hasLogin, attendancePct: r.attendancePct == null ? null : Number(r.attendancePct) };
+    delete out.avatarPath;
     if (!can(actor, "fees", "view")) delete out.feeStatus; // trainers do not see fee information
     return out;
   },
@@ -67,7 +69,8 @@ export const staff = createResource({
   label: "Staff member",
   columns: `t.*,
     (SELECT COUNT(*) FROM batches b WHERE b.trainer_id = t.id AND b.status <> 'Completed') AS active_batches,
-    EXISTS (SELECT 1 FROM users u WHERE u.staff_id = t.id) AS has_login`,
+    EXISTS (SELECT 1 FROM users u WHERE u.staff_id = t.id) AS has_login,
+    (SELECT u.avatar_path FROM users u WHERE u.staff_id = t.id) AS avatar_path`,
   searchable: ["t.name", "t.staff_code", "t.email", "t.phone", "t.designation"],
   sortable: { name: "t.name", staffCode: "t.staff_code", designation: "t.designation", joinedOn: "t.joined_on", status: "t.status", activeBatches: "active_batches" },
   defaultSort: "name",
@@ -82,5 +85,5 @@ export const staff = createResource({
   async prepareCreate(d, _actor, conn) {
     return { ...d, staffCode: await nextCode(conn, "staff"), designation: d.designation || "Instructor", isTrainer: d.isTrainer ?? true, status: d.status || "Active" };
   },
-  map: (r) => ({ ...r, hasLogin: !!r.hasLogin, activeBatches: Number(r.activeBatches) }),
+  map: ({ avatarPath, ...r }) => ({ ...r, avatarUrl: avatarUrl(avatarPath), hasLogin: !!r.hasLogin, activeBatches: Number(r.activeBatches) }),
 });

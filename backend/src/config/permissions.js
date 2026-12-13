@@ -30,6 +30,18 @@ export const SYSTEM_ROLES = [
   },
 ];
 
+// Ready-made levels for office staff. Created once if missing (custom: the administrator may change or delete them).
+export const STARTER_ROLES = [
+  {
+    name: "Accounts", description: "Fees, payments and receipts; reads students, batches and reports",
+    permissions: { dashboard: ["view"], students: ["view"], courses: ["view"], batches: ["view"], enrollment: ["view"], fees: FULL, certificates: ["view"], announcements: ["view"], reports: ["view"] },
+  },
+  {
+    name: "Front office", description: "Admissions: students, enrollments, fee collection and announcements",
+    permissions: { dashboard: ["view"], students: ["view", "add", "edit"], courses: ["view"], batches: ["view"], enrollment: ["view", "add", "edit"], schedule: ["view"], fees: ["view", "add"], certificates: ["view"], announcements: FULL, reports: ["view"] },
+  },
+];
+
 /** Clean a permissions object from the client: known screens/actions only; add/edit/delete imply view. */
 export function normalizePermissions(input) {
   const out = {};

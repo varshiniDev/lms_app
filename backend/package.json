@@ -16,6 +16,8 @@
     "db:status": "node src/database/migrate.js status",
     "db:bootstrap": "node src/database/bootstrap.js",
     "db:seed-courses": "node src/database/seed-course.js",
+    "db:seed-demo": "node src/database/seed-demo.js",
+    "db:remove-demo": "node src/database/seed-demo.js --remove",
     "job:daily": "node src/jobs/daily.js",
     "test": "vitest run",
     "test:watch": "vitest"

@@ -31,6 +31,8 @@ router.post("/login", loginLimiter, async (req, res) => {
 });
 
 router.post("/refresh", async (req, res) => {
+  // No saved session at all (first visit / signed out) is a normal answer, not an error.
+  if (!tokenFrom(req)) return ok(res, null);
   try {
     sendSession(req, res, await auth.refresh(tokenFrom(req), meta(req)));
   } catch (err) {

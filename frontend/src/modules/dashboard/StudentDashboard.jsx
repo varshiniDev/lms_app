@@ -1,52 +1,79 @@
-import { Link } from "react-router-dom";
-import { Percent, CalendarDays, FileText, Hourglass, Award, BadgeCheck, ExternalLink } from "lucide-react";
-import DashboardHeader from "../../components/common/DashboardHeader";
-import StatCard from "../../components/common/StatCard";
-import MiniTable from "../../components/common/MiniTable";
-import Badge from "../../components/common/Badge";
-import { ChartCard, Bars, Donut } from "../../components/charts/Charts";
-import { useDb, useLookup } from "../../hooks/useDb";
-import { useAuth } from "../../context/AuthContext";
-import { attStats } from "../../lib/metrics";
-import { fmtDate, money, pct, sum, todayISO } from "../../lib/format";
-import TodayClasses from "../../components/lms/TodayClasses";
-import { batchProgress } from "../../lib/syllabus";
+import { Link, useNavigate } from "react-router-dom";
+import { Award, BadgeCheck, BookOpen, CalendarDays, CheckCircle2, FileText, PlayCircle, Wallet } from "lucide-react";
+import { fmtDate, fmtDay, fmtSlot, greeting, money } from "../../lib/format";
+import { Badge, Card, CardHeader, EmptyState, Progress, StatCard } from "../../components/ui/ui";
+import TodayClasses from "../classroom/TodayClasses";
+import { GradeBadge } from "../learning/Assessments";
+import { Welcome } from "./Dashboard";
+import { Announcements } from "./TrainerDashboard";
 
-// Student portal home - every list below is already limited to this student by the API
-export default function StudentDashboard() {
-  const db = useDb(); const { user } = useAuth(); const batches = useLookup("batches"); const today = todayISO();
-  const att = attStats(db.attendance); const balance = sum(db.fees, (f) => f.total - f.paid);
-  const classes = db.sessions.filter((s) => s.date >= today && s.status === "Scheduled").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
-  const tasks = db.assignments.filter((a) => a.status === "Open" && a.dueDate >= today).sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 6);
-  const results = [...db.assessments].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8); const avg = results.length ? Math.round(sum(db.assessments, (r) => pct(r.marks, r.maxMarks)) / db.assessments.length) : 0;
-  const myBatches = db.batches.map((b) => b.name).join(", ") || "-"; const myCourses = db.courses.map((c) => c.name).join(", ") || "-";
-  const sections = [
-    { title: "Summary", columns: [{ key: "k", label: "Item" }, { key: "v", label: "Value" }], rows: [{ k: "Student", v: user?.name }, { k: "Courses", v: myCourses }, { k: "Batches", v: myBatches }, { k: "Attendance", v: `${att.pct}%` }, { k: "Average score", v: `${avg}%` }, { k: "Fee balance (INR)", v: balance }] },
-    { title: "Results", columns: [{ key: "title", label: "Assessment" }, { key: "marks", label: "Marks" }, { key: "maxMarks", label: "Out of" }, { key: "grade", label: "Grade" }], rows: db.assessments },
-  ];
+export default function StudentDashboard({ data, user }) {
+  const nav = useNavigate();
+  const active = data.batches.filter((b) => b.status !== "Completed");
+  const main = active[0] || data.batches[0];
   return (
-    <div className="space-y-5 w-full">
-      <DashboardHeader title={`Welcome, ${user?.name}`} subtitle={`${myCourses} - ${myBatches}`} sections={sections} filename="my-progress" />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        <StatCard label="Attendance" value={`${att.pct}%`} icon={Percent} tone={att.total && att.pct < 75 ? "red" : "green"} hint={att.total ? `${att.present + att.late} of ${att.total} classes` : "No records yet"} />
-        <StatCard label="Classes ahead" value={classes.length} icon={CalendarDays} tone="blue" hint="Scheduled" /><StatCard label="Assignments due" value={tasks.length} icon={FileText} tone="yellow" hint="Open tasks" />
-        <StatCard label="Average score" value={`${avg}%`} icon={Award} tone="purple" hint={`${db.assessments.length} results`} /><StatCard label="Fee balance" value={money(balance)} icon={Hourglass} tone={balance ? "orange" : "green"} hint={balance ? "Please clear dues" : "All paid"} />
-        <StatCard label="Certificates" value={db.certificates.length} icon={BadgeCheck} tone="green" hint="Earned" />
+    <>
+      <Welcome title={`${greeting()}, ${(data.profile?.name || user.fullName).split(" ")[0]}!`}
+        text={main ? `You're ${main.syllabusPct}% through ${main.courseName}. Keep going!` : "Welcome to Foundix Academy."}>
+        {main && <Link to={`/syllabus?batchId=${main.id}`} className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition hover:bg-accent-600"><BookOpen size={16} /> Continue learning</Link>}
+      </Welcome>
+
+      <div className="stagger grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard label="Attendance" value={data.attendance.pct == null ? "—" : `${data.attendance.pct}%`} hint={`${data.attendance.present} of ${data.attendance.total} classes`} icon={CheckCircle2} tone={data.attendance.pct != null && data.attendance.pct < 75 ? "rose" : "emerald"} onClick={() => nav("/attendance")} />
+        <StatCard label="Pending assignments" value={data.pendingAssignments.length} icon={FileText} tone="accent" onClick={() => nav("/assignments")} />
+        <StatCard label="Average score" value={data.avgScorePct == null ? "—" : `${data.avgScorePct}%`} icon={Award} tone="violet" onClick={() => nav("/assessments")} />
+        {data.fees ? <StatCard label="Fee balance" value={money(data.fees.balance)} hint={data.fees.nextDue ? `Next due ${fmtDate(data.fees.nextDue)}` : data.fees.total ? "All paid" : "No fee records"} icon={Wallet} tone="brand" onClick={() => nav("/fees")} />
+          : <StatCard label="Certificates" value={data.certificates.length} icon={BadgeCheck} tone="brand" />}
       </div>
-      <TodayClasses title="Today's classes" />
-      <div className="grid gap-4 xl:grid-cols-3">
-        <ChartCard title="My attendance"><Donut data={[{ name: "Present", value: att.present, color: "#4F9D85" }, { name: "Late", value: att.late, color: "#F2B84B" }, { name: "Absent", value: att.absent, color: "#FF5A44" }]} center={{ value: `${att.pct}%`, label: "attendance" }} /></ChartCard>
-        <ChartCard title="My results" subtitle="Score % per assessment" className="xl:col-span-2"><Bars data={[...db.assessments].reverse().map((r) => ({ name: r.title, "Score %": pct(r.marks, r.maxMarks) }))} series={[{ key: "Score %", color: "#6366F1" }]} /></ChartCard>
+
+      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2"><TodayClasses student title="Today's classes" /></div>
+        <Card>
+          <CardHeader title="My courses" icon={BookOpen} />
+          <div className="space-y-4 p-5">{data.batches.length ? data.batches.map((b) => (
+            <Link key={b.id} to={`/syllabus?batchId=${b.id}`} className="block rounded-2xl border border-slate-100 p-4 transition hover:border-brand-200 hover:bg-brand-50/30">
+              <p className="font-semibold text-slate-800">{b.courseName}</p>
+              <p className="mb-2 text-xs text-slate-500">{b.name}{b.trainerName ? ` · ${b.trainerName}` : ""}</p>
+              <Progress value={b.syllabusPct} label={`${b.topicsClosed} of ${b.topicsTotal} topics`} />
+            </Link>
+          )) : <EmptyState compact title="Not enrolled yet" text="The academy office will enroll you in a batch." />}</div>
+        </Card>
       </div>
-      <div className="grid gap-4 xl:grid-cols-2">
-        <MiniTable title="Upcoming classes" more="/schedule" empty="No classes scheduled" rows={classes} columns={[{ label: "Class", render: (r) => <b>{r.title}</b> }, { label: "Date", render: (r) => fmtDate(r.date) }, { label: "Time", render: (r) => r.startTime || "-" }, { label: "Join", render: (r) => (/^https?:/.test(r.link) ? <a className="inline-flex items-center gap-1 text-sky-600" href={r.link} target="_blank" rel="noreferrer">Join <ExternalLink size={12} /></a> : r.link || "-") }]} />
-        <MiniTable title="Assignments due" more="/assignments" empty="Nothing due" rows={tasks} columns={[{ label: "Assignment", render: (r) => <b>{r.title}</b> }, { label: "Batch", render: (r) => batches.get(r.batchId)?.name }, { label: "Due", render: (r) => fmtDate(r.dueDate) }]} />
-        <MiniTable title="Recent results" more="/assessments" empty="No results yet" rows={results} columns={[{ label: "Assessment", render: (r) => <b>{r.title}</b> }, { label: "Marks", render: (r) => `${r.marks}/${r.maxMarks}` }, { label: "Grade", render: (r) => <Badge tone={r.grade === "F" ? "red" : "green"}>{r.grade}</Badge> }]} />
-        <MiniTable title="Syllabus progress" more="/syllabus" empty="No batches" rows={db.batches} columns={[{ label: "Batch", render: (r) => <b>{r.name}</b> }, { label: "Covered", render: (r) => { const p = batchProgress(db, r); return <span className="flex items-center gap-2"><span className="h-1.5 w-24 rounded-full bg-slate-200"><span className="block h-1.5 rounded-full bg-emerald-500" style={{ width: `${p.pct}%` }} /></span>{p.done}/{p.total}</span>; } }]} />
-        <MiniTable title="Latest class notes" more="/notes" empty="No notes yet" rows={db.notes.slice(0, 5)} columns={[{ label: "Date", render: (r) => fmtDate(r.date) }, { label: "Batch", render: (r) => batches.get(r.batchId)?.name }, { label: "Notes", render: (r) => <span className="line-clamp-2 max-w-xs whitespace-normal">{r.content || "-"}</span> }]} />
-        <MiniTable title="Announcements" more="/announcements" empty="No announcements" rows={db.announcements.slice(0, 6)} columns={[{ label: "Title", render: (r) => <b>{r.title}</b> }, { label: "Date", render: (r) => fmtDate(r.date) }]} />
+
+      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+        <Card>
+          <CardHeader title="Pending assignments" icon={FileText} action={<Link to="/assignments" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
+          {data.pendingAssignments.length ? <ul className="divide-y divide-slate-100">{data.pendingAssignments.map((a) => (
+            <li key={a.id}><Link to={`/assignments/${a.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50"><div className="min-w-0"><p className="truncate text-sm font-semibold text-slate-800">{a.title}</p><p className="text-xs text-slate-500">Due {fmtDate(a.dueDate)}</p></div>{a.myStatus === "Returned" ? <Badge tone="violet">Resubmit</Badge> : <Badge tone="orange">To do</Badge>}</Link></li>
+          ))}</ul> : <EmptyState compact icon={CheckCircle2} title="Nothing pending" text="You're all caught up." />}
+        </Card>
+        <Card>
+          <CardHeader title="Latest recordings" icon={PlayCircle} action={<Link to="/recordings" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
+          {data.recordings.length ? <ul className="divide-y divide-slate-100">{data.recordings.map((r) => (
+            <li key={r.id}><Link to={`/classes/${r.sessionId}?tab=recordings`} className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><PlayCircle size={18} /></span><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-800">{r.title || r.sessionTitle || "Class recording"}</p><p className="text-xs text-slate-500">{fmtDay(r.sessionDate)}</p></div>{r.myViews ? <Badge tone="green">Watched</Badge> : <Badge tone="orange">New</Badge>}</Link></li>
+          ))}</ul> : <EmptyState compact icon={PlayCircle} title="No recordings yet" />}
+        </Card>
+        <Card>
+          <CardHeader title="Recent results" icon={Award} action={<Link to="/assessments" className="text-sm font-semibold text-brand-600 hover:text-accent">All</Link>} />
+          {data.results.length ? <ul className="divide-y divide-slate-100">{data.results.slice(0, 5).map((r) => (
+            <li key={r.id} className="flex items-center gap-3 px-5 py-3"><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-800">{r.title}</p><p className="text-xs text-slate-500">{r.kind} · {fmtDate(r.assessedOn)}</p></div><span className="text-sm font-semibold">{r.marks}/{r.maxMarks}</span><GradeBadge grade={r.grade} /></li>
+          ))}</ul> : <EmptyState compact icon={Award} title="No results yet" />}
+        </Card>
       </div>
-      {balance > 0 && <p className="text-sm text-slate-500">Fee details are on <Link to="/fees" className="font-semibold text-brand">My fees</Link>.</p>}
-    </div>
+
+      {data.upcoming.length > 0 && (
+        <Card className="mt-6">
+          <CardHeader title="Coming up this week" icon={CalendarDays} />
+          <div className="no-scrollbar flex gap-3 overflow-x-auto p-4">{data.upcoming.map((u) => (
+            <Link key={u.id} to={`/classes/${u.id}`} className="w-44 shrink-0 rounded-2xl border border-slate-100 p-3.5 transition hover:border-brand-200"><p className="text-xs font-bold uppercase text-accent-600">{fmtDay(u.sessionDate)}</p><p className="mt-1 truncate font-semibold text-slate-800">{u.batchName}</p><p className="text-xs text-slate-500">{fmtSlot(u.startTime, u.endTime)}</p></Link>
+          ))}</div>
+        </Card>
+      )}
+      {data.certificates.length > 0 && (
+        <Card className="mt-6"><CardHeader title="My certificates" icon={BadgeCheck} action={<Link to="/certificates" className="text-sm font-semibold text-brand-600 hover:text-accent">Download</Link>} />
+          <ul className="divide-y divide-slate-100">{data.certificates.map((c) => <li key={c.id} className="flex justify-between px-5 py-3 text-sm"><span className="font-semibold text-slate-800">{c.courseName}</span><span className="text-slate-500">{c.certificateNo} · {fmtDate(c.issuedOn)}</span></li>)}</ul></Card>
+      )}
+      {data.announcements.length > 0 && <Announcements items={data.announcements} />}
+    </>
   );
 }

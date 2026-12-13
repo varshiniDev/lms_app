@@ -58,6 +58,7 @@ export const classDays = createResource({
     kind: { sql: "t.kind = ?", schema: z.enum(["Regular", "Extra"]) },
     from: { sql: "t.session_date >= ?", schema: date },
     to: { sql: "t.session_date <= ?", schema: date },
+    hasNotes: { sql: "(t.notes IS NOT NULL OR t.homework IS NOT NULL)", schema: z.literal("true"), params: () => [] },
     // classes in the past that still have no attendance (the trainer's to-do list)
     pendingAttendance: { sql: "t.status <> 'Cancelled' AND t.session_date <= ? AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.session_id = t.id)", schema: z.literal("true"), params: () => [todayLocal()] },
   },
@@ -126,16 +127,16 @@ export async function getClassDay(actor, sessionId) {
     const a = await queryOne("SELECT status, minutes_attended FROM attendance WHERE session_id = ? AND student_id = ?", [sessionId, actor.studentId]);
     myAttendance = a ? camelRow(a) : null;
   } else if (can(actor, "attendance", "view")) {
-    // Everyone actively enrolled, plus anyone who already has a mark for this class (e.g. dropped later)
+    // Everyone actively enrolled (also late enrollments, so the office can back-fill), plus anyone already marked
     roster = camelRows(await query(
       `SELECT s.id AS student_id, s.name, s.student_code, e.mode AS enrollment_mode, e.status AS enrollment_status,
               a.status, a.source, a.minutes_attended
          FROM students s
          LEFT JOIN enrollments e ON e.student_id = s.id AND e.batch_id = ?
          LEFT JOIN attendance a ON a.student_id = s.id AND a.session_id = ?
-        WHERE (e.status = 'Active' AND e.enrolled_on <= ?) OR a.id IS NOT NULL
+        WHERE e.status = 'Active' OR a.id IS NOT NULL
         ORDER BY s.name`,
-      [session.batchId, sessionId, session.sessionDate]));
+      [session.batchId, sessionId]));
   }
   const markedBy = session.attendanceMarkedBy
     ? (await queryOne("SELECT full_name FROM users WHERE id = ?", [session.attendanceMarkedBy]))?.full_name ?? null : null;

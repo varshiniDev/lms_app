@@ -3,7 +3,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pool, query, queryOne, closePool } from "../config/db.js";
-import { SYSTEM_ROLES } from "../config/permissions.js";
+import { SYSTEM_ROLES, STARTER_ROLES } from "../config/permissions.js";
 import { hashPassword, passwordRule } from "../utils/passwords.js";
 
 export async function bootstrap({ log = console.log, adminUsername = process.env.ADMIN_USERNAME, adminPassword = process.env.ADMIN_PASSWORD, adminName = process.env.ADMIN_NAME } = {}) {
@@ -15,6 +15,10 @@ export async function bootstrap({ log = console.log, adminUsername = process.env
     );
   }
   log(`Built-in user levels ready: ${SYSTEM_ROLES.map((r) => r.name).join(", ")}`);
+  for (const r of STARTER_ROLES) {
+    // INSERT IGNORE: never overwrites a level the administrator has edited
+    await query("INSERT IGNORE INTO roles (name, kind, description, permissions, is_system) VALUES (?, 'custom', ?, ?, 0)", [r.name, r.description, JSON.stringify(r.permissions)]);
+  }
 
   const admins = await queryOne("SELECT COUNT(*) AS n FROM users u JOIN roles r ON r.id = u.role_id WHERE r.kind = 'admin' AND u.is_active = 1");
   if (admins.n > 0) {

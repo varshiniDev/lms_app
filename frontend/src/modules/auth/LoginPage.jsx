@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AlertCircle, ArrowRight, BookOpenCheck, Eye, EyeOff, Loader2, Lock, MonitorPlay, ShieldCheck, Sparkles, User } from "lucide-react";
-import Logo from "../../components/common/Logo";
+import Logo from "../../components/ui/Logo";
 import { BRAND } from "../../config/brand";
 import { useAuth } from "../../context/AuthContext";
 import api, { errMsg, unwrap } from "../../services/api";

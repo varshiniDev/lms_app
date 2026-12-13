@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, LogOut } from "lucide-react";
-import Logo from "../../components/common/Logo";
+import Logo from "../../components/ui/Logo";
 import { useAuth } from "../../context/AuthContext";
 import { errMsg, fieldErrors } from "../../services/api";
 
