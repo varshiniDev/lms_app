@@ -3,7 +3,7 @@
 //                                topics, notes, a recording, assignments + submissions, test marks, fees + payments.
 //   npm run db:remove-demo    -> deletes every demo record again.
 // Every demo record is marked: staff/student emails end in @demo.foundixacademy.com, batch names start with "DEMO-".
-// All demo logins use the password Foundix@2026.
+// Demo logins use the password <firstname>@12345 (e.g. ravi@12345) - demo only; real logins are chosen by the people themselves.
 import { query, queryOne, tx, closePool } from "../config/db.js";
 import { nextCode } from "../utils/codes.js";
 import { hashPassword } from "../utils/passwords.js";
@@ -13,7 +13,7 @@ import { gradeOf } from "../services/access.js";
 import { env } from "../config/env.js";
 
 const DOMAIN = "demo.foundixacademy.com";
-const PASSWORD = "Foundix@2026";
+const demoPassword = (fullName) => `${fullName.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "")}@12345`;
 const today = todayLocal();
 
 // deterministic "random" so every run gives the same picture
@@ -52,8 +52,8 @@ async function addLogin(conn, roleKindOrName, username, fullName, link) {
   for (let i = 2; await queryOne("SELECT 1 FROM users WHERE username = ?", [name], conn); i += 1) name = `${username}${i}`;
   await query(
     "INSERT INTO users (username, full_name, email, password_hash, role_id, student_id, staff_id, must_change_password, password_changed_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)",
-    [name, fullName, `${username}@${DOMAIN}`, await hashPassword(PASSWORD), role.id, link.studentId ?? null, link.staffId ?? null, utcNowSql()], conn);
-  return name;
+    [name, fullName, `${username}@${DOMAIN}`, await hashPassword(demoPassword(fullName)), role.id, link.studentId ?? null, link.staffId ?? null, utcNowSql()], conn);
+  return [name, demoPassword(fullName)];
 }
 
 async function seedDemo(conn) {
@@ -198,8 +198,8 @@ async function run() {
   }
   if (await queryOne("SELECT 1 FROM batches WHERE name LIKE 'DEMO-%' LIMIT 1")) throw new Error("Demo data is already loaded. Run npm run db:remove-demo first to load it fresh.");
   const logins = await tx(seedDemo);
-  console.log("Demo data loaded. Logins (password for all: Foundix@2026):");
-  for (const [u, n, kind] of logins) console.log(`  ${kind.padEnd(9)} ${String(u).padEnd(10)} ${n}`);
+  console.log("Demo data loaded. Logins:");
+  for (const [[u, pw], n, kind] of logins) console.log(`  ${kind.padEnd(9)} ${String(u).padEnd(10)} ${pw.padEnd(16)} ${n}`);
 }
 
 run().catch((e) => { console.error(e.message); process.exitCode = 1; }).finally(() => closePool());

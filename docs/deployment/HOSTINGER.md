@@ -147,7 +147,7 @@ Useful commands (run in the `backend` folder):
 
 | Command | What it does |
 |---|---|
-| `npm.cmd run db:seed-demo` | Loads the demo academy (4 trainers, 7 students, a week of classes). All demo logins use the password `Foundix@2026`. |
+| `npm.cmd run db:seed-demo` | Loads the demo academy (4 trainers, 7 students, a week of classes). Demo logins use `firstname@12345` (e.g. `ravi@12345`). |
 | `npm.cmd run db:remove-demo` | Removes every demo record again. |
 | `npm.cmd run db:seed-courses` | Reloads the 10 course syllabi from `src/database/seeds/courses/`. |
 | `npm.cmd test` | Runs the 49 server tests. |
