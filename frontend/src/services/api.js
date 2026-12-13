@@ -1,38 +1,63 @@
+// HTTP client for the Foundix Node.js API.
+// - The access token (15 min) lives only in memory; the refresh token is an httpOnly cookie the browser sends
+//   to /api/auth/refresh. When a request gets 401, the token is renewed once (shared by parallel requests)
+//   and the request is retried.
+// - Success: { data, meta? }. Error: { error: { code, message, details: [{ field, message }] } }.
 import axios from "axios";
-export const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
-const snake = (s) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
-const camel = (s) => s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
-const conv = (v, f) => (Array.isArray(v) ? v.map((x) => conv(x, f)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [f(k), conv(x, f)])) : v);
+export const API = import.meta.env.VITE_API_URL || "/api";
 
-// The UI uses camelCase (courseId); the Django API uses snake_case (course_id). Converted here, once.
-const api = axios.create({ baseURL: API });
+let accessToken = null;
+let onSignedOut = () => {};
+export const setAccessToken = (t) => { accessToken = t; };
+export const setSignedOutHandler = (fn) => { onSignedOut = fn; };
+
+const api = axios.create({ baseURL: API, withCredentials: true, timeout: 60000 });
+
 api.interceptors.request.use((c) => {
-  const t = localStorage.getItem("access"); if (t) c.headers.Authorization = `Bearer ${t}`;
-  if (c.data && typeof c.data === "object") c.data = conv(c.data, snake);
+  if (accessToken) c.headers.Authorization = `Bearer ${accessToken}`;
   return c;
 });
-api.interceptors.response.use((r) => { if (r.data && typeof r.data === "object") r.data = conv(r.data, camel); return r; }, async (e) => {
-  const orig = e.config;
-  if (e.response?.status === 401 && !orig._retry && localStorage.getItem("refresh") && !orig.url.includes("/auth/")) {
-    orig._retry = true;
-    try {
-      const { data } = await axios.post(`${API}/auth/refresh/`, { refresh: localStorage.getItem("refresh") });
-      localStorage.setItem("access", data.access); orig.headers.Authorization = `Bearer ${data.access}`;
-      const body = typeof orig.data === "string" ? JSON.parse(orig.data) : orig.data; // already snake_case
-      return axios({ method: orig.method, url: API + orig.url, params: orig.params, data: body, headers: orig.headers }).then((r) => { r.data = conv(r.data, camel); return r; });
-    } catch { localStorage.clear(); window.location = "/login"; }
+
+let refreshing = null;
+/** Get a new access token from the refresh cookie. Resolves to the session, or null if signed out. */
+export function refreshSession() {
+  if (!refreshing) {
+    refreshing = axios.post(`${API}/auth/refresh`, {}, { withCredentials: true })
+      .then((r) => { accessToken = r.data.data.accessToken; return r.data.data; })
+      .catch(() => { accessToken = null; return null; })
+      .finally(() => { refreshing = null; });
   }
-  if (e.response?.data && typeof e.response.data === "object") e.response.data = conv(e.response.data, camel);
+  return refreshing;
+}
+
+api.interceptors.response.use((r) => r, async (e) => {
+  const orig = e.config;
+  if (e.response?.status === 401 && orig && !orig._retry && !orig.url.startsWith("/auth/")) {
+    orig._retry = true;
+    const s = await refreshSession();
+    if (s) return api(orig);
+    onSignedOut();
+  }
   return Promise.reject(e);
 });
+
 export default api;
 
+/** Unwrap { data } from a response. */
+export const unwrap = (r) => r.data.data;
+
+/** One readable message for any failed request. */
 export function errMsg(e) {
-  if (!e.response) return "Cannot reach the server. Is the backend running?";
-  const d = e.response.data;
-  if (d?.detail) return d.detail;
-  if (d && typeof d === "object") return Object.entries(d).map(([k, v]) => `${k}: ${[].concat(v).join(" ")}`).join(" | ");
-  return `Server error (${e.response.status})`;
+  if (!e?.response) return "Cannot reach the server. Check your internet connection and try again.";
+  const err = e.response.data?.error;
+  if (err?.message) {
+    const first = err.details?.find((d) => d.message)?.message;
+    return err.code === "VALIDATION_ERROR" && first && err.details.length === 1 ? first : err.message;
+  }
+  if (e.response.status === 429) return "Too many attempts. Please wait a few minutes and try again.";
+  return `Server error (${e.response.status}). Please try again.`;
 }
-export const fieldErrors = (e) => { const d = e.response?.data; return d && typeof d === "object" && !d.detail ? Object.fromEntries(Object.entries(d).map(([k, v]) => [k, [].concat(v).join(" ")])) : {}; };
+
+/** { field: message } from a validation error, for showing under each input. */
+export const fieldErrors = (e) => Object.fromEntries((e?.response?.data?.error?.details || []).filter((d) => d.field).map((d) => [d.field, d.message]));

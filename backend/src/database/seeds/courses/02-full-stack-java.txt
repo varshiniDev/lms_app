@@ -1,0 +1,96 @@
+@code: FSJAVA
+@name: Full Stack Java Development
+@level: Beginner
+@weeks: 12
+@description: 3-month programme: Core Java 21, OOP, collections, JDBC, Spring Boot 3 REST APIs with MySQL, Spring Security, React frontend, Spring AI, Docker and deployment, ending with a capstone project.
+
+Week 1 - Java Foundations
+  JDK 21 setup, IntelliJ IDEA and your first program
+  How Java runs: JVM, JRE, JDK and bytecode
+  Variables, data types and operators
+  Conditions and switch expressions
+  Loops and arrays
+  Practice: logic-building problems
+
+Week 2 - Object-Oriented Programming
+  Classes, objects and constructors
+  Encapsulation, inheritance and polymorphism
+  Abstract classes and interfaces
+  Records, enums and sealed classes
+  Packages and access modifiers
+  Practice: bank account system
+
+Week 3 - Core Java APIs
+  Strings, StringBuilder and text blocks
+  Exception handling and custom exceptions
+  Collections: List, Set, Map and Queue
+  Generics
+  Lambdas, functional interfaces and Streams API
+  Practice: student records with streams
+
+Week 4 - Advanced Java
+  File I/O and NIO
+  Date and time API
+  Multithreading, ExecutorService and virtual threads
+  Unit testing with JUnit 5 and Mockito
+  Build tools: Maven and Gradle
+  Practice: multithreaded file processor
+
+Week 5 - Databases with MySQL and JDBC
+  Relational design and SQL basics
+  JOINs, GROUP BY and subqueries
+  Transactions and indexes
+  JDBC: connections, PreparedStatement and connection pools
+  Practice: inventory app with JDBC
+
+Week 6 - Web Fundamentals
+  HTML5 and semantic markup
+  CSS, Flexbox, Grid and responsive design
+  JavaScript essentials and the DOM
+  Async JavaScript and fetch
+  Git and GitHub workflow
+
+Week 7 - Spring Boot Fundamentals
+  Spring core: IoC, dependency injection and beans
+  Spring Boot project setup and configuration
+  Building REST controllers
+  Validation and global exception handling
+  Practice: product catalogue REST API
+
+Week 8 - Data Access with Spring Data JPA
+  JPA entities and Hibernate
+  Repositories and derived queries
+  Relationships: one-to-many and many-to-many
+  Pagination, sorting and DTOs
+  Database migrations with Flyway
+  Practice: course management API
+
+Week 9 - Security and Advanced Spring
+  Spring Security basics
+  JWT authentication and role-based authorization
+  File upload and download
+  Testing Spring Boot apps
+  API documentation with OpenAPI / Swagger
+
+Week 10 - Frontend with React
+  React components, props and state
+  Hooks and data fetching
+  React Router and protected routes
+  Forms and validation
+  Connecting React to the Spring Boot API
+
+Week 11 - AI Integration and Deployment
+  LLM basics: tokens, prompts and models
+  Spring AI: chat clients, prompts and structured output
+  Embeddings and RAG with a vector store
+  Docker and Docker Compose
+  Deployment to cloud and CI/CD with GitHub Actions
+  AI coding assistants for Java developers
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone planning and architecture
+  Build: Spring Boot backend and database
+  Build: React frontend and AI feature
+  Testing and deployment
+  Resume, GitHub portfolio and interview preparation (DSA basics)
+  Demo day and final assessment

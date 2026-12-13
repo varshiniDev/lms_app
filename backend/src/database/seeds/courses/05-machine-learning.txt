@@ -1,0 +1,91 @@
+@code: ML
+@name: Machine Learning
+@level: Intermediate
+@weeks: 12
+@description: 3-month programme: Python and maths for ML, data preparation, supervised and unsupervised learning with scikit-learn, gradient boosting, deep learning with PyTorch, time series, NLP, and MLOps for production models.
+
+Week 1 - Python for Machine Learning
+  ML workflow overview and real-world use cases
+  NumPy arrays and vectorised operations
+  pandas DataFrames
+  Visualisation with Matplotlib and Seaborn
+  Jupyter, Colab and AI coding assistants
+
+Week 2 - Maths and Statistics for ML
+  Linear algebra essentials
+  Derivatives, gradients and optimisation
+  Probability and distributions
+  Hypothesis testing and correlation
+  Practice: statistics on a real dataset
+
+Week 3 - Data Preparation
+  Exploratory data analysis
+  Missing values and outliers
+  Encoding categorical data and feature scaling
+  Feature engineering and selection
+  Pipelines in scikit-learn
+
+Week 4 - Regression
+  Simple and multiple linear regression
+  Polynomial regression
+  Regularisation: Ridge, Lasso and ElasticNet
+  Metrics: MAE, RMSE and R-squared
+  Practice: house price prediction
+
+Week 5 - Classification
+  Logistic regression
+  K-nearest neighbours and Naive Bayes
+  Support vector machines
+  Metrics: confusion matrix, precision, recall, F1 and ROC-AUC
+  Handling imbalanced data
+  Practice: customer churn prediction
+
+Week 6 - Trees and Ensembles
+  Decision trees
+  Random forests and bagging
+  Gradient boosting: XGBoost, LightGBM and CatBoost
+  Hyperparameter tuning: grid, random and Optuna
+  Model interpretation with SHAP
+
+Week 7 - Unsupervised Learning
+  K-means and hierarchical clustering
+  DBSCAN
+  Dimensionality reduction: PCA, t-SNE and UMAP
+  Anomaly detection
+  Practice: customer segmentation
+
+Week 8 - Deep Learning with PyTorch
+  Tensors, autograd and training loops
+  Building neural networks
+  Optimisers, learning rates and regularisation
+  CNNs for images and transfer learning
+  Practice: image classification
+
+Week 9 - Sequences, Text and Time Series
+  Time series: trends, seasonality and forecasting
+  Forecasting with ARIMA, Prophet and gradient boosting
+  NLP: text vectorisation and embeddings
+  Transformers and fine-tuning a pre-trained model (Hugging Face)
+  Practice: sales forecasting
+
+Week 10 - ML in the Age of LLMs
+  Foundation models vs. training your own model
+  Embeddings as features and semantic search
+  Using LLMs for labelling and synthetic data
+  Parameter-efficient fine-tuning (LoRA / QLoRA)
+  Recommender systems basics
+
+Week 11 - MLOps and Deployment
+  Experiment tracking with MLflow
+  Serving models with FastAPI
+  Docker for ML applications
+  Monitoring, data drift and retraining
+  Responsible ML: fairness, privacy and explainability
+
+Week 12 - Capstone Project and Career Preparation
+  Problem framing and dataset selection
+  Modelling and evaluation
+  Deployment and dashboard (Streamlit)
+  Presentation and report
+  Kaggle, portfolio and interview preparation
+  Final assessment

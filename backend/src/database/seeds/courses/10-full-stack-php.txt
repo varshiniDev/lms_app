@@ -1,0 +1,90 @@
+@code: FSPHP
+@name: Full Stack PHP Development (Laravel)
+@level: Beginner
+@weeks: 12
+@description: 3-month programme: HTML, CSS and JavaScript, PHP 8, MySQL, object-oriented PHP, Laravel 12 with Blade and REST APIs, Livewire / Vue frontends, AI integration, testing and hosting deployment, ending with a capstone project.
+
+Week 1 - Web Foundations
+  How the web works: HTTP, servers and browsers
+  HTML5: structure, forms and accessibility
+  CSS: Flexbox, Grid and responsive design
+  Bootstrap / Tailwind CSS
+  Git and GitHub workflow
+
+Week 2 - JavaScript Essentials
+  Variables, functions, arrays and objects
+  DOM manipulation and events
+  Fetch API and JSON
+  Form validation
+  Practice: interactive contact form
+
+Week 3 - PHP Fundamentals
+  PHP 8 setup: XAMPP / Laragon and VS Code
+  Variables, data types and operators
+  Conditions, loops and functions
+  Arrays and string functions
+  Handling forms: GET and POST
+
+Week 4 - PHP Intermediate
+  Sessions and cookies
+  File uploads
+  Error handling and exceptions
+  Security: XSS, CSRF and password hashing
+  Practice: login and registration system
+
+Week 5 - MySQL with PHP
+  Database design and SQL basics
+  JOINs and aggregates
+  PDO and prepared statements
+  CRUD application with PHP and MySQL
+  Practice: student management system
+
+Week 6 - Object-Oriented PHP
+  Classes, objects and constructors
+  Inheritance, interfaces and traits
+  Namespaces and Composer autoloading
+  MVC architecture
+  Practice: mini MVC framework
+
+Week 7 - Laravel Fundamentals
+  Laravel installation and project structure
+  Routing and controllers
+  Blade templates and layouts
+  Migrations, seeders and Eloquent ORM
+  Practice: blog with Laravel
+
+Week 8 - Laravel Intermediate
+  Eloquent relationships
+  Form requests and validation
+  Authentication with Laravel Breeze
+  Authorization: gates and policies
+  File storage, mail and notifications
+
+Week 9 - Laravel APIs and Frontends
+  Building REST APIs with Laravel
+  API authentication with Sanctum
+  Livewire for dynamic interfaces
+  Vue.js or React with Laravel (Inertia)
+  Practice: task manager with API
+
+Week 10 - Advanced Laravel and AI Integration
+  Queues, jobs and scheduling
+  Caching and performance
+  Calling LLM APIs from PHP / Laravel
+  AI features: chatbot, content generation and smart search
+  AI coding assistants for PHP developers
+
+Week 11 - Testing and Deployment
+  Testing with PHPUnit / Pest
+  Debugging and logging
+  Deployment to shared hosting (Hostinger / cPanel)
+  Deployment to a VPS with Nginx
+  Security checklist for production
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone planning and database design
+  Build: backend and admin panel
+  Build: frontend and AI feature
+  Testing and deployment
+  Portfolio, resume, freelancing and interview preparation
+  Demo day and final assessment

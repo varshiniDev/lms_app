@@ -34,7 +34,7 @@ export function createApp() {
         "img-src": ["'self'", "data:", "blob:"],
         "style-src": ["'self'", "'unsafe-inline'"],
         "connect-src": ["'self'"],
-        "frame-src": ["'self'", "https://iframe.mediadelivery.net", "https://player.vimeo.com", "https://drive.google.com"],
+        "frame-src": ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://drive.google.com", "https://iframe.mediadelivery.net", "https://player.vimeo.com"],
         "media-src": ["'self'", "blob:", "https:"],
       },
     },

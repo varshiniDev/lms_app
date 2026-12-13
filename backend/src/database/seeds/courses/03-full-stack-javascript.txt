@@ -1,0 +1,98 @@
+@code: FSJS
+@name: Full Stack JavaScript (MERN) Development
+@level: Beginner
+@weeks: 12
+@description: 3-month programme: modern JavaScript and TypeScript, React, Next.js, Node.js and Express, MongoDB and SQL, authentication, AI features with the Vercel AI SDK, testing and deployment, ending with a capstone project.
+
+Week 1 - Web Foundations
+  How the web works: HTTP, browsers and DevTools
+  HTML5: semantic structure, forms and accessibility
+  CSS: box model, Flexbox and Grid
+  Responsive design and Tailwind CSS
+  Git and GitHub workflow
+  Practice: landing page
+
+Week 2 - JavaScript Fundamentals
+  Variables, types and operators
+  Conditions and loops
+  Functions, scope and closures
+  Arrays and array methods (map, filter, reduce)
+  Objects, destructuring and spread
+  Practice: logic-building problems
+
+Week 3 - Advanced JavaScript
+  DOM manipulation and events
+  Promises, async / await and fetch
+  ES modules and npm
+  Classes, prototypes and this
+  Error handling and debugging
+  Practice: weather app with a public API
+
+Week 4 - TypeScript
+  Types, interfaces and type aliases
+  Functions, generics and utility types
+  Narrowing and union types
+  TypeScript with React and Node
+  Practice: convert a JavaScript project to TypeScript
+
+Week 5 - React
+  Vite setup, JSX and components
+  Props, state and events
+  useEffect and data fetching
+  Context, custom hooks and state management (Zustand)
+  React Router and forms with validation
+  Practice: shopping cart UI
+
+Week 6 - Node.js and Express
+  Node.js runtime, modules and the event loop
+  Express routing and middleware
+  REST API design and status codes
+  Validation with Zod and error handling
+  File uploads and environment variables
+  Practice: notes REST API
+
+Week 7 - Databases
+  MongoDB basics: documents and collections
+  Mongoose schemas, models and relationships
+  SQL basics with MySQL / PostgreSQL
+  Using an ORM (Prisma)
+  Indexes, pagination and aggregation
+  Practice: blog API with a database
+
+Week 8 - Authentication and Security
+  Password hashing with bcrypt
+  JWT access and refresh tokens, cookies
+  Role-based access control
+  Security: CORS, Helmet, rate limiting and OWASP top 10
+  OAuth sign-in (Google)
+
+Week 9 - Next.js
+  App Router, layouts and routing
+  Server and client components
+  Data fetching, caching and server actions
+  API route handlers
+  SEO and performance
+
+Week 10 - AI Features with JavaScript
+  LLM basics: tokens, prompts and model choice
+  Calling LLM APIs from Node.js
+  Streaming chat UI with the Vercel AI SDK
+  Tool calling and structured output
+  Embeddings and RAG with a vector database
+  Practice: AI chatbot for a website
+
+Week 11 - Testing and Deployment
+  Unit tests with Vitest and API tests with Supertest
+  End-to-end tests with Playwright
+  Real-time features with WebSockets (Socket.IO)
+  Deployment: Vercel, Render and a VPS
+  CI/CD with GitHub Actions
+  AI coding assistants: reviewing and testing AI-written code
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone planning and architecture
+  Build: backend and database
+  Build: frontend and AI feature
+  Testing and deployment
+  Portfolio, resume and interview preparation
+  Demo day and final assessment

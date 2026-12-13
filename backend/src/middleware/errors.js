@@ -37,6 +37,19 @@ const BAD_REFERENCE = {
   fk_users_staff: ["staffId", "Choose a valid staff member."],
   fk_topics_course: ["courseId", "Choose a valid course."],
   fk_topics_parent: ["parentId", "Choose a valid parent topic."],
+  fk_fees_student: ["studentId", "Choose a valid student."],
+  fk_fees_course: ["courseId", "Choose a valid course."],
+  fk_fees_batch: ["batchId", "Choose a valid batch."],
+  fk_certificates_student: ["studentId", "Choose a valid student."],
+  fk_certificates_course: ["courseId", "Choose a valid course."],
+  fk_materials_course: ["courseId", "Choose a valid course."],
+  fk_materials_batch: ["batchId", "Choose a valid batch."],
+  fk_assignments_batch: ["batchId", "Choose a valid batch."],
+  fk_assessments_batch: ["batchId", "Choose a valid batch."],
+  fk_announcements_batch: ["batchId", "Choose a valid batch."],
+  fk_attendance_student: ["studentId", "Choose a valid student."],
+  fk_submissions_student: ["studentId", "Choose a valid student."],
+  fk_results_student: ["studentId", "Choose a valid student."],
 };
 
 // MariaDB/MySQL: "... CONSTRAINT `fk_fees_student` FOREIGN KEY ..." and "Duplicate entry 'x' for key '[table.]uq_name'".

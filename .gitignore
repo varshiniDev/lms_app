@@ -13,3 +13,4 @@ backend/logs/
 *.log
 *.sql.gz
 coverage/
+backend/.test-uploads/

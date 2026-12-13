@@ -1,0 +1,95 @@
+@code: GENAI
+@name: Generative AI Engineering
+@level: Intermediate
+@weeks: 12
+@description: 3-month programme for building real Generative AI products: LLM fundamentals, prompt and context engineering, LLM APIs, structured output and tool use, RAG, AI agents and MCP, fine-tuning, multimodal AI, evaluation, safety and production deployment.
+
+Week 1 - Python and API Essentials for GenAI
+  Python refresher: functions, classes and async
+  Working with JSON, HTTP and REST APIs
+  Virtual environments, API keys and secrets
+  FastAPI basics for AI backends
+  Using AI coding assistants effectively
+
+Week 2 - How Large Language Models Work
+  Tokens, embeddings and context windows
+  Transformers and attention (intuition)
+  Pre-training, instruction tuning, RLHF and reasoning models
+  The model landscape: Claude, GPT, Gemini and open-weight models (Llama, Qwen, DeepSeek, Mistral)
+  Choosing a model: quality, speed, cost and context length
+
+Week 3 - Prompt and Context Engineering
+  System prompts and clear instructions
+  Few-shot examples and step-by-step reasoning
+  Context engineering: what to put in the context window
+  Prompt templates, versioning and testing
+  Reducing hallucinations
+  Practice: prompt engineering lab
+
+Week 4 - Building with LLM APIs
+  First requests with the Anthropic, OpenAI and Gemini SDKs
+  Streaming responses
+  Conversation memory and history
+  Prompt caching, batching and token cost control
+  Rate limits, retries and fallbacks
+  Practice: streaming chatbot
+
+Week 5 - Structured Output and Tool Use
+  JSON output with schemas (Pydantic)
+  Function calling / tool use
+  Connecting LLMs to databases and business APIs
+  Information extraction from documents
+  Practice: AI invoice / resume parser
+
+Week 6 - Embeddings and Vector Databases
+  Embedding models and semantic similarity
+  Vector databases: Chroma, Qdrant and pgvector
+  Chunking strategies
+  Hybrid search and re-ranking
+  Practice: semantic search engine
+
+Week 7 - Retrieval-Augmented Generation (RAG)
+  RAG architecture end to end
+  Loading PDFs, web pages and notes
+  Citations and grounded answers
+  Advanced RAG: query rewriting, contextual retrieval and multi-step retrieval
+  Frameworks: LangChain and LlamaIndex
+  Practice: chat with your documents
+
+Week 8 - AI Agents
+  The agent loop: plan, act and observe
+  Workflows vs. agents: when to use which
+  Building an agent from scratch
+  Agent frameworks: Claude Agent SDK, OpenAI Agents SDK, LangGraph and CrewAI
+  Multi-agent systems: orchestrator and sub-agents
+  Practice: research agent
+
+Week 9 - Model Context Protocol (MCP) and Computer Use
+  MCP concepts: servers, clients, tools, resources and prompts
+  Building an MCP server in Python
+  Connecting MCP servers to AI apps and coding assistants
+  Browser and computer-use agents
+  Agent safety: permissions, human approval and prompt injection
+
+Week 10 - Fine-tuning and Open Models
+  When to fine-tune vs. prompt vs. RAG
+  Preparing training data
+  LoRA / QLoRA fine-tuning with Hugging Face
+  Running local models with Ollama and vLLM
+  Small language models and on-device AI
+
+Week 11 - Multimodal AI, Evaluation and Production
+  Vision: image and document understanding
+  Speech: speech-to-text, text-to-speech and voice agents
+  Image and video generation
+  Evals: test sets, LLM-as-judge and regression testing
+  Observability, guardrails, cost and latency monitoring
+  Deploying GenAI apps (Docker, cloud, Streamlit / Gradio)
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone planning: problem, data and architecture
+  Build: RAG or agent backend
+  Build: user interface and evaluation
+  Deployment and demo
+  GenAI career paths, portfolio and interview preparation
+  Demo day and final assessment

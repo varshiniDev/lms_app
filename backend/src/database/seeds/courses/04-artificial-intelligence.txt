@@ -1,0 +1,95 @@
+@code: AI
+@name: Artificial Intelligence
+@level: Intermediate
+@weeks: 12
+@description: 3-month programme covering the whole field: Python for AI, maths essentials, classic AI, machine learning, deep learning, NLP, computer vision, large language models, AI agents and responsible AI, with hands-on projects.
+
+Week 1 - Introduction to AI and Python for AI
+  What AI is: history, types and real-world uses
+  AI today: LLMs, agents, multimodal models and where the field is heading
+  Python refresher: data types, functions and OOP
+  Jupyter notebooks and Google Colab
+  NumPy basics
+
+Week 2 - Maths for AI
+  Linear algebra: vectors, matrices and dot products
+  Calculus: derivatives and gradients
+  Probability and Bayes' theorem
+  Statistics: distributions, mean, variance and correlation
+  Practice: maths with NumPy
+
+Week 3 - Classic AI: Search and Reasoning
+  Problem solving as search
+  Uninformed search: BFS and DFS
+  Informed search: A* and heuristics
+  Game playing: minimax and alpha-beta pruning
+  Knowledge representation and logic
+  Practice: path-finding and tic-tac-toe AI
+
+Week 4 - Data Handling
+  pandas: loading, cleaning and transforming data
+  Data visualisation with Matplotlib and Seaborn
+  Exploratory data analysis
+  Feature engineering basics
+  Practice: EDA on a real dataset
+
+Week 5 - Machine Learning
+  Supervised vs unsupervised learning
+  Linear and logistic regression
+  Decision trees, random forests and gradient boosting
+  K-means clustering and PCA
+  Model evaluation: train/test split, metrics and cross-validation
+  Practice: prediction project with scikit-learn
+
+Week 6 - Deep Learning
+  Neural networks: neurons, layers and activation functions
+  Backpropagation and gradient descent
+  Building networks with PyTorch
+  Overfitting, regularisation and dropout
+  Practice: digit recognition
+
+Week 7 - Computer Vision
+  Images as data and OpenCV basics
+  Convolutional neural networks (CNNs)
+  Transfer learning with pre-trained models
+  Object detection with YOLO
+  Practice: image classifier app
+
+Week 8 - Natural Language Processing
+  Text preprocessing and tokenisation
+  Word embeddings
+  Sequence models: RNN and LSTM overview
+  Transformers and attention
+  Hugging Face models and pipelines
+  Practice: sentiment analysis
+
+Week 9 - Large Language Models and Generative AI
+  How LLMs are trained: pre-training, instruction tuning and RLHF
+  Reasoning models and long context
+  Prompt engineering
+  Using LLM APIs (Claude, GPT, Gemini) and open models (Llama, Qwen) with Ollama
+  Image, audio and video generation models
+  Practice: build an LLM-powered app
+
+Week 10 - Retrieval and AI Agents
+  Embeddings and vector databases
+  Retrieval-Augmented Generation (RAG)
+  Tool use / function calling
+  AI agents and the Model Context Protocol (MCP)
+  Evaluating AI systems
+  Practice: document Q&A agent
+
+Week 11 - Responsible AI and Deployment
+  Bias, fairness and explainability
+  Privacy, safety and AI regulation (EU AI Act, India DPDP Act)
+  Prompt injection and AI security
+  Serving models with FastAPI and Streamlit
+  MLOps basics: versioning, monitoring and cost
+
+Week 12 - Capstone Project and Career Preparation
+  Choosing an AI problem and dataset
+  Building and training the solution
+  Deploying a demo
+  Presentation and documentation
+  AI career paths, portfolio and interview preparation
+  Final assessment

@@ -1,0 +1,91 @@
+@code: DM
+@name: Digital Marketing with AI
+@level: Beginner
+@weeks: 12
+@description: 3-month practical programme: marketing strategy, websites, SEO and AI search optimisation, content and social media, Google and Meta ads, email and WhatsApp marketing, analytics with GA4, and AI tools across every channel, ending with a live campaign project.
+
+Week 1 - Digital Marketing Foundations
+  Marketing basics: customers, positioning and the funnel
+  Digital channels overview
+  Buyer personas and customer journeys
+  Setting goals and KPIs
+  AI tools for marketers: ChatGPT, Claude, Gemini and Canva AI
+
+Week 2 - Websites and Landing Pages
+  Domains, hosting and WordPress basics
+  Building a landing page without code
+  Conversion rate optimisation and UX
+  Page speed and mobile-first design
+  Practice: build a landing page
+
+Week 3 - Search Engine Optimisation (SEO)
+  How search engines work
+  Keyword research
+  On-page SEO: titles, content and internal links
+  Technical SEO: sitemaps, indexing and Core Web Vitals
+  Off-page SEO and link building
+  Local SEO and Google Business Profile
+
+Week 4 - AI Search and Content Marketing
+  AI search: Google AI Overviews, ChatGPT search and Perplexity
+  Generative engine optimisation (GEO / AEO)
+  Content strategy and editorial calendars
+  Writing with AI: blogs, scripts and copy (and editing for quality)
+  Copywriting frameworks: AIDA and PAS
+
+Week 5 - Social Media Marketing
+  Platform strategy: Instagram, Facebook, LinkedIn, YouTube and X
+  Content formats: reels, shorts, carousels and stories
+  Content creation with AI design and video tools
+  Community management and influencer marketing
+  Practice: 30-day social media calendar
+
+Week 6 - Google Ads
+  Google Ads account structure
+  Search campaigns: keywords, match types and ad copy
+  Bidding strategies and Quality Score
+  Display, YouTube and Performance Max campaigns
+  Practice: build a search campaign
+
+Week 7 - Meta Ads and Other Paid Channels
+  Meta Ads Manager: campaigns, ad sets and ads
+  Audiences: custom, lookalike and Advantage+
+  Creative testing and the Meta Pixel / Conversions API
+  LinkedIn Ads overview
+  Practice: launch a Meta ad campaign
+
+Week 8 - Email, WhatsApp and Automation
+  Email marketing: lists, segmentation and newsletters
+  Email automation and drip campaigns
+  WhatsApp Business and WhatsApp marketing
+  Marketing automation and CRM basics
+  AI personalisation and AI chatbots for leads
+
+Week 9 - Analytics and Measurement
+  Google Analytics 4: events, conversions and reports
+  Google Tag Manager
+  UTM tracking and attribution
+  Looker Studio dashboards
+  Practice: campaign performance report
+
+Week 10 - Performance Marketing and Growth
+  Lead generation and sales funnels
+  Remarketing
+  E-commerce marketing (Shopify, marketplaces)
+  A/B testing and conversion optimisation
+  Budget planning and ROI
+
+Week 11 - AI-powered Marketing
+  AI marketing workflows and prompt libraries
+  AI video, voice and image tools for ads
+  AI agents and automation for marketing tasks
+  Ethics, disclosure, copyright and brand safety
+  Online reputation management
+
+Week 12 - Live Project and Career Preparation
+  Marketing plan for a real business
+  Running a live campaign
+  Results analysis and client report
+  Freelancing and agency basics
+  Portfolio, Google and Meta certifications, and interview preparation
+  Final assessment

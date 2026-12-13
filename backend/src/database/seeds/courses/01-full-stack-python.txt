@@ -1,0 +1,106 @@
+@code: FSPY
+@name: Full Stack Python Development
+@level: Beginner
+@weeks: 12
+@description: 3-month job-ready programme: Python, HTML/CSS/JavaScript, React, Django and FastAPI with MySQL, AI features in web apps, testing and cloud deployment, ending with a capstone project.
+
+Week 1 - Python Foundations
+  Setup and first programs
+    Installing Python 3.13, VS Code and Git
+    Running scripts, the REPL and Jupyter notebooks
+    Using an AI coding assistant responsibly
+  Variables, data types and operators
+  Strings, f-strings and input/output
+  Conditions: if / elif / else and match
+  Loops: for, while, break and continue
+  Practice: number and pattern problems
+
+Week 2 - Python Data Structures and Functions
+  Lists and tuples
+  Dictionaries and sets
+  Comprehensions
+  Functions
+    Parameters, return values, *args and **kwargs
+    Scope, lambda and type hints
+  Modules, packages, pip and virtual environments (venv / uv)
+  Practice: student marks calculator
+
+Week 3 - Object-Oriented and Advanced Python
+  Classes, objects and __init__
+  Inheritance, polymorphism and dataclasses
+  Files: text, CSV and JSON
+  Exceptions and custom errors
+  Iterators, generators and decorators
+  Testing with pytest
+
+Week 4 - Web Fundamentals: HTML and CSS
+  How the web works: HTTP, URLs and DevTools
+  Git and GitHub workflow
+  HTML5: semantic structure, forms and accessibility
+  CSS: box model, Flexbox and Grid
+  Responsive design and Tailwind CSS
+  Practice: responsive portfolio page
+
+Week 5 - JavaScript Essentials
+  Variables, functions, arrays and objects
+  ES modules, destructuring and spread
+  DOM manipulation and events
+  Promises, async / await and fetch
+  Working with JSON APIs
+  Practice: interactive quiz app
+
+Week 6 - Frontend with React
+  Vite setup, JSX and components
+  Props, state and events
+  useEffect and data fetching
+  React Router and protected routes
+  Forms with React Hook Form and Zod
+  Practice: task manager UI
+
+Week 7 - Databases: SQL and MySQL
+  Relational design: tables, keys and relationships
+  SELECT, WHERE, ORDER BY and LIMIT
+  JOINs, GROUP BY and aggregates
+  INSERT, UPDATE, DELETE and transactions
+  Indexes and query performance
+  Practice: design an e-commerce schema
+
+Week 8 - Backend with Django
+  Django project structure, apps and settings
+  Models, migrations and the ORM
+  Admin site, views and templates
+  Authentication and permissions
+  Django REST Framework: serializers and viewsets
+  Practice: blog with REST API
+
+Week 9 - Modern APIs with FastAPI
+  Routes, path and query parameters
+  Pydantic models and validation
+  SQLAlchemy with MySQL
+  JWT authentication and role-based access
+  Pagination, search, filters and file uploads
+  Practice: notes API with login
+
+Week 10 - AI Features in Web Apps
+  How LLMs work: tokens, context and prompts
+  Calling LLM APIs from Python (Claude, OpenAI, Gemini)
+  Structured JSON output and tool calling
+  Streaming chat UI in React
+  Retrieval-Augmented Generation (RAG) basics with embeddings
+  Practice: AI assistant inside your app
+
+Week 11 - Testing, Security and Deployment
+  API and frontend testing
+  Security: OWASP top 10, secrets and rate limiting
+  Docker basics
+  Deploying to cloud hosting and a VPS (Nginx, Gunicorn)
+  CI/CD with GitHub Actions
+  AI-assisted development: reviewing and testing AI-written code
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone planning: requirements and architecture
+  Build: backend, database and authentication
+  Build: frontend and AI feature
+  Testing, deployment and documentation
+  GitHub portfolio, resume and mock interviews
+  Demo day and final assessment

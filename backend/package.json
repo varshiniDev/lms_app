@@ -15,6 +15,8 @@
     "db:rollback": "node src/database/migrate.js down",
     "db:status": "node src/database/migrate.js status",
     "db:bootstrap": "node src/database/bootstrap.js",
+    "db:seed-courses": "node src/database/seed-course.js",
+    "job:daily": "node src/jobs/daily.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -28,6 +30,7 @@
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "mysql2": "^3.26.6",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",

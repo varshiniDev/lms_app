@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import { canSee, firstPath } from "./lib/access";
 import AppShell from "./components/layout/AppShell";
 import LoginPage from "./modules/auth/LoginPage";
+import ChangePasswordPage from "./modules/auth/ChangePasswordPage";
 
 const AdminDash = lazy(() => import("./modules/dashboard/LmsDashboard"));
 const StudentDash = lazy(() => import("./modules/dashboard/StudentDashboard"));
@@ -34,7 +35,8 @@ const Settings = lazy(() => import("./modules/general/Settings"));
 
 // A screen opens only if the user's level allows it (the API enforces the same rule)
 const Allow = ({ k, children }) => { const { user } = useAuth(); if (canSee(user, k)) return children; const to = firstPath(user); return to ? <Navigate to={to} replace /> : <p className="p-10 text-center text-slate-500">No screens assigned to your user level. Ask the administrator.</p>; };
-const Guard = () => { const { user, ready } = useAuth(); if (!ready) return <p className="p-10 text-center text-slate-500">Loading...</p>; return user ? <AppShell /> : <Navigate to="/login" replace />; };
+const Splash = () => <div className="flex min-h-full items-center justify-center bg-brand-950"><div className="h-10 w-10 animate-spin rounded-full border-4 border-white/15 border-t-accent" role="status" aria-label="Loading" /></div>;
+const Guard = () => { const { user, ready } = useAuth(); const loc = useLocation(); if (!ready) return <Splash />; if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname }} />; return user.mustChangePassword ? <Navigate to="/change-password" replace /> : <AppShell />; };
 // Same screens, different home / attendance page depending on the kind of login
 const Dash = () => { const { user } = useAuth(); return user.kind === "student" ? <StudentDash /> : user.kind === "trainer" ? <TrainerDash /> : <AdminDash />; };
 const AttendanceByRole = () => { const { user } = useAuth(); return user.kind === "student" ? <MyAttendance /> : <AttendanceCards />; };
@@ -44,6 +46,7 @@ export default function App() {
     <Suspense fallback={<p className="p-10 text-center text-slate-500">Loading...</p>}>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/change-password" element={<ChangePasswordPage />} />
         <Route element={<Guard />}>
           <Route index element={<R k="dashboard" el={Dash} />} />
           <Route path="students" element={<R k="students" el={Students} />} /><Route path="staff" element={<R k="staff" el={Staff} />} />

@@ -1,9 +1,12 @@
-// Change the company name in frontend/.env (VITE_COMPANY_NAME) and replace public/logo.svg with your logo.
+// Foundix Academy brand. The logo file is public/logo.png; colours live in tailwind.config.js (brand / accent / tech).
 export const BRAND = {
-  name: import.meta.env.VITE_COMPANY_NAME || "Elysium Academy",
+  name: import.meta.env.VITE_COMPANY_NAME || "Foundix Academy",
+  short: "Foundix",
   product: "LMS",
-  tagline: "Teach, track and certify - beautifully organised.",
-  sub: "Courses, batches, attendance, assignments, fees and certificates for your institute in one place.",
-  logo: "/logo.svg",
+  institute: "Tech Learning Institute",
+  tagline: "Learn the skills. Build the projects. Launch your tech career.",
+  sub: "Live classes, recordings, notes, assignments and progress, all in one place.",
+  website: "https://foundixacademy.com",
+  logo: "/logo.png",
   year: new Date().getFullYear(),
 };

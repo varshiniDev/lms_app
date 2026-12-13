@@ -1,0 +1,92 @@
+@code: DA
+@name: Data Analyst
+@level: Beginner
+@weeks: 12
+@description: 3-month job-ready programme: Excel, statistics, SQL, Power BI, Tableau, Python for analysis, AI tools for analysts (Copilot, ChatGPT, Gemini) and business storytelling, ending with a portfolio capstone.
+
+Week 1 - Data Analytics Foundations
+  The role of a data analyst and the analytics process
+  Types of data and data sources
+  Business questions and KPIs
+  Introduction to AI tools for analysts
+  Practice: frame questions for a business case
+
+Week 2 - Excel Essentials
+  Formulas, cell references and formatting
+  Logical and text functions (IF, IFS, TEXT, CONCAT)
+  Lookup functions: XLOOKUP, INDEX and MATCH
+  Sorting, filtering and data validation
+  Practice: sales sheet cleanup
+
+Week 3 - Advanced Excel
+  Pivot tables and pivot charts
+  Power Query for cleaning and combining data
+  Dynamic arrays: FILTER, SORT, UNIQUE and LET
+  Excel dashboards
+  Copilot in Excel and AI-assisted formulas
+  Practice: interactive Excel dashboard
+
+Week 4 - Statistics for Analysts
+  Descriptive statistics
+  Distributions and probability basics
+  Correlation vs. causation
+  Hypothesis testing and A/B testing basics
+  Practice: survey data analysis
+
+Week 5 - SQL Fundamentals
+  Databases, tables and keys
+  SELECT, WHERE, ORDER BY and LIMIT
+  Aggregates and GROUP BY / HAVING
+  JOINs
+  Practice: retail database questions
+
+Week 6 - Advanced SQL
+  Subqueries and CTEs
+  Window functions: ranking, running totals and moving averages
+  Date and string functions
+  CASE expressions and data cleaning in SQL
+  AI-assisted SQL writing and checking
+  Practice: cohort and retention analysis
+
+Week 7 - Power BI
+  Power BI Desktop and loading data
+  Power Query transformations
+  Data modelling: relationships and star schema
+  DAX basics: measures and calculated columns
+  Visuals and interactive reports
+
+Week 8 - Advanced Power BI and Tableau
+  Advanced DAX: CALCULATE, time intelligence
+  Power BI service, sharing and refresh
+  Copilot in Power BI
+  Tableau basics: worksheets and dashboards
+  Practice: executive sales dashboard
+
+Week 9 - Python for Data Analysis
+  Python basics for analysts
+  pandas: loading, filtering and grouping data
+  Cleaning data with pandas
+  Visualisation with Matplotlib and Seaborn
+  Practice: e-commerce analysis notebook
+
+Week 10 - AI-powered Analytics
+  Prompting LLMs for analysis, summaries and insights
+  ChatGPT / Claude data analysis with file uploads
+  Text-to-SQL and natural-language BI
+  Checking AI output: accuracy, privacy and bias
+  Automating reports
+
+Week 11 - Business Analytics and Storytelling
+  Marketing, sales, HR and finance analytics use cases
+  Data storytelling and presenting to stakeholders
+  Writing an analysis report
+  Google Sheets and Looker Studio overview
+  Practice: case study presentation
+
+Week 12 - Capstone Project and Career Preparation
+  Capstone: dataset and business problem
+  Cleaning and analysis (SQL / Python)
+  Dashboard (Power BI or Tableau)
+  Presentation of insights
+  Portfolio, resume, LinkedIn and interview preparation
+  Final assessment

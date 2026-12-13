@@ -23,7 +23,8 @@ export function portalScope({ trainer, student }) {
 export function createResource(cfg) {
   const table = cfg.table;
   const from = cfg.from || `${table} t`;
-  const columns = cfg.columns || "t.*";
+  // columns may be a string, or (actor) => ({ sql, params }) for per-user values such as "my submission"
+  const cols = (actor) => (typeof cfg.columns === "function" ? cfg.columns(actor) : { sql: cfg.columns || "t.*", params: [] });
   const map = (row, actor) => (cfg.map ? cfg.map(camelRow(row), actor) : camelRow(row));
   const label = cfg.label || "Record";
 
@@ -36,7 +37,8 @@ export function createResource(cfg) {
     const { where, params } = actor ? scoped(actor) : { where: [], params: [] };
     where.unshift("t.id = ?");
     params.unshift(id);
-    return queryOne(`SELECT ${columns} FROM ${from} WHERE ${where.join(" AND ")}`, params, conn);
+    const c = cols(actor);
+    return queryOne(`SELECT ${c.sql} FROM ${from} WHERE ${where.join(" AND ")}`, [...c.params, ...params], conn);
   }
 
   async function list(actor, rawQuery = {}) {
@@ -62,7 +64,8 @@ export function createResource(cfg) {
     const offset = q.all ? 0 : (q.page - 1) * q.pageSize;
 
     const [{ total }] = await query(`SELECT COUNT(*) AS total FROM ${from} ${whereSql}`, params);
-    const rows = await query(`SELECT ${columns} FROM ${from} ${whereSql} ORDER BY ${sortExpr} ${dir}, t.id ${dir} LIMIT ? OFFSET ?`, [...params, pageSize, offset]);
+    const c = cols(actor);
+    const rows = await query(`SELECT ${c.sql} FROM ${from} ${whereSql} ORDER BY ${sortExpr} ${dir}, t.id ${dir} LIMIT ? OFFSET ?`, [...c.params, ...params, pageSize, offset]);
     return {
       rows: rows.map((r) => map(r, actor)),
       meta: { page: q.all ? 1 : q.page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)), truncated: q.all ? total > EXPORT_LIMIT : undefined },
@@ -75,10 +78,10 @@ export function createResource(cfg) {
     return map(row, actor);
   }
 
-  async function create(actor, body) {
+  async function create(actor, body, extra) {
     const data = cfg.createSchema.parse(body ?? {});
     return tx(async (conn) => {
-      const d = (await cfg.prepareCreate?.(data, actor, conn)) ?? data;
+      const d = (await cfg.prepareCreate?.(data, actor, conn, extra)) ?? data;
       await cfg.checkWrite?.(actor, d, null, conn);
       const { columns: cols, values } = toColumns(d);
       const r = await query(`INSERT INTO ${table} (${cols.map((c) => `\`${c}\``).join(", ")}) VALUES (?)`, [values], conn);
@@ -88,14 +91,14 @@ export function createResource(cfg) {
     });
   }
 
-  async function update(actor, id, body) {
+  async function update(actor, id, body, extra) {
     const data = cfg.updateSchema.parse(body ?? {});
-    if (!Object.values(data).some((v) => v !== undefined)) throw badRequest("Nothing to update.");
+    if (!extra && !Object.values(data).some((v) => v !== undefined)) throw badRequest("Nothing to update.");
     return tx(async (conn) => {
       const existingRow = await fetchRow(id, actor, conn);
       if (!existingRow) throw notFound(label);
       const existing = camelRow(existingRow);
-      const d = (await cfg.prepareUpdate?.(data, existing, actor, conn)) ?? data;
+      const d = (await cfg.prepareUpdate?.(data, existing, actor, conn, extra)) ?? data;
       await cfg.checkWrite?.(actor, { ...existing, ...d }, existing, conn);
       const { columns: cols, values } = toColumns(d);
       if (cols.length) await query(`UPDATE ${table} SET ${cols.map((c) => `\`${c}\` = ?`).join(", ")} WHERE id = ?`, [...values, id], conn);
@@ -113,6 +116,7 @@ export function createResource(cfg) {
       await cfg.checkWrite?.(actor, existing, existing, conn);
       await cfg.beforeDelete?.(existing, actor, conn);
       await query(`DELETE FROM ${table} WHERE id = ?`, [id], conn);
+      await cfg.afterDelete?.(existing, actor, conn);
       return { id, deleted: true };
     });
   }

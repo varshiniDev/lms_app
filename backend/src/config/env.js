@@ -35,6 +35,10 @@ const schema = z.object({
 
   SERVE_FRONTEND: bool(false),
   FRONTEND_DIST: z.string().default("../frontend/dist"),
+
+  // Uploaded study materials and assignment files (kept outside any public folder; served only after a permission check)
+  UPLOAD_DIR: z.string().default("uploads"),
+  MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(100).default(25),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -48,6 +52,7 @@ if (!parsed.success) {
 export const env = Object.freeze({
   ...parsed.data,
   ROOT_DIR: root,
+  uploadDir: path.resolve(root, parsed.data.UPLOAD_DIR),
   isProd: parsed.data.NODE_ENV === "production",
   isTest: parsed.data.NODE_ENV === "test",
   corsOrigins: parsed.data.CORS_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean),

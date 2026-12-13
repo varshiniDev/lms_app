@@ -1,0 +1,91 @@
+@code: DS
+@name: Data Science
+@level: Beginner
+@weeks: 12
+@description: 3-month programme: Python, statistics, SQL, data wrangling with pandas, visualisation, machine learning, NLP and GenAI for data work, dashboards and storytelling, ending with an end-to-end capstone project.
+
+Week 1 - Python for Data Science
+  The data science lifecycle and career roles
+  Python basics: types, conditions, loops and functions
+  Lists, dictionaries and comprehensions
+  Jupyter notebooks, Google Colab and AI assistants
+  Practice: Python problem set
+
+Week 2 - NumPy and pandas
+  NumPy arrays and vectorised maths
+  pandas Series and DataFrames
+  Selecting, filtering and sorting data
+  GroupBy, merge and pivot tables
+  Practice: sales data analysis
+
+Week 3 - Data Cleaning and Wrangling
+  Handling missing values and duplicates
+  Data types, dates and text cleaning
+  Outliers
+  Reading CSV, Excel, JSON and APIs
+  Practice: clean a messy real-world dataset
+
+Week 4 - Data Visualisation
+  Matplotlib and Seaborn
+  Interactive charts with Plotly
+  Choosing the right chart
+  Exploratory data analysis (EDA)
+  Practice: EDA report
+
+Week 5 - Statistics
+  Descriptive statistics
+  Probability and distributions
+  Sampling and the central limit theorem
+  Hypothesis testing: t-test, chi-square and ANOVA
+  A/B testing
+  Practice: A/B test analysis
+
+Week 6 - SQL for Data Science
+  SELECT, WHERE, ORDER BY and LIMIT
+  JOINs and GROUP BY
+  Subqueries, CTEs and window functions
+  SQL from Python
+  Practice: business questions with SQL
+
+Week 7 - Machine Learning: Supervised
+  ML workflow and scikit-learn
+  Linear and logistic regression
+  Decision trees, random forests and XGBoost
+  Model evaluation and cross-validation
+  Practice: loan default prediction
+
+Week 8 - Machine Learning: Unsupervised and Advanced
+  Clustering: K-means and hierarchical
+  PCA and dimensionality reduction
+  Feature engineering and pipelines
+  Model explainability with SHAP
+  Time series forecasting basics
+
+Week 9 - Deep Learning and NLP
+  Neural network basics with PyTorch / Keras
+  Text preprocessing and embeddings
+  Transformers and Hugging Face pipelines
+  Sentiment analysis and text classification
+  Practice: customer review analysis
+
+Week 10 - Generative AI for Data Science
+  LLMs for data analysis: prompts and code generation
+  Using LLM APIs for classification and extraction
+  Text-to-SQL and AI data assistants
+  RAG over company documents
+  Risks: hallucinations, privacy and validation of AI output
+
+Week 11 - Dashboards, Storytelling and Deployment
+  Dashboards with Streamlit
+  Power BI / Tableau overview
+  Data storytelling and presenting insights
+  Deploying models with FastAPI
+  MLOps basics: tracking and monitoring
+
+Week 12 - Capstone Project and Career Preparation
+  Problem definition and data collection
+  Analysis and modelling
+  Dashboard and deployment
+  Final presentation
+  Portfolio, Kaggle, resume and interview preparation
+  Final assessment
