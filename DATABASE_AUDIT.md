@@ -1,5 +1,7 @@
 # Foundix Academy LMS — Database Audit
 
+> **Update 2026-12-13:** no real data exists, so this audit of the original Django schema is kept for reference only. The new database design is `docs/database/SCHEMA.md`.
+
 > **Source of truth used:** Django models (`backend/core/models.py`, `backend/lms/models.py`) and migrations (`core 0001–0002`, `lms 0001–0003`). The live MySQL database was **not** available during the audit. Everything below must be confirmed against `mysqldump --no-data` before any migration script runs (see §7).
 
 ## 1. Engine-specific notes (Django on MySQL / MariaDB)

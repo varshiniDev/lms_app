@@ -2,6 +2,13 @@
 
 Companion to `PROJECT_AUDIT.md`, `DATABASE_AUDIT.md` and `HOSTINGER_COMPATIBILITY.md`.
 
+> **Update 2026-12-13: decisions received.** These override the parts of this plan that assumed an existing database:
+> - **No real data exists** → a fresh, clean schema (`docs/database/SCHEMA.md`). Parity testing against Django, password-hash conversion (D3) and the "preserve tables" rule no longer apply; **feature parity** with the original app still applies.
+> - **Hosting:** domain `foundixacademy.com` (main site on Netlify). The LMS goes on a subdomain on Hostinger **Unlimited** web hosting, bought at go-live.
+> - **Scale:** at most 2 concurrent batches × 20 students; classes 6 days/week, 1 hour.
+> - **Recordings:** every class (online and offline) runs in a Google Meet created for the batch; recordings are saved automatically and attached to the class day; students must not be able to share them. This needs **Google Workspace Business Standard** (1 academy account, bought later) and a protected video service (AWS S3 + CloudFront or Bunny Stream, decided later).
+> - **Local development:** Git, Node.js 24 and MariaDB 11.4 are installed; the repo has a baseline commit (D11 done).
+
 ## 1. Guiding rules
 
 1. **Nothing is deleted.** The Django backend stays in the repo, untouched, until the Node backend has passed parity testing. Then it is moved (not deleted) to `legacy/django-backend/` — only with your OK.
